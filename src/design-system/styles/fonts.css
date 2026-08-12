@@ -1,0 +1,14 @@
+/**
+ * Fontes auto-hospedadas via @fontsource (sem CDN de terceiros).
+ *
+ * Por que auto-hospedar: uma requisição a menos para um domínio externo,
+ * sem dependência de disponibilidade do Google Fonts e sem repasse de IP
+ * do visitante para terceiros.
+ *
+ * Importamos apenas os cortes usados no design:
+ *  - Inter (display): marca e títulos
+ *  - Source Sans 3 (body): interface, corpo, labels
+ */
+
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/source-sans-3/index.css';

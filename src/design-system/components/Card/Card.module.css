@@ -1,0 +1,51 @@
+.card {
+  background-color: var(--vp-color-surface);
+  border-radius: var(--vp-radius-md);
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition:
+    box-shadow var(--vp-duration-normal) var(--vp-ease-standard),
+    border-color var(--vp-duration-normal) var(--vp-ease-standard);
+}
+
+.card[data-variant='elevated'] {
+  border-color: var(--vp-color-border);
+  box-shadow: var(--vp-shadow-md);
+}
+
+.card[data-variant='outlined'] {
+  border-color: var(--vp-color-border);
+}
+
+.card[data-variant='flat'] {
+  background-color: var(--vp-color-surface-muted);
+}
+
+.card[data-padding='none'] {
+  padding: 0;
+}
+
+.card[data-padding='sm'] {
+  padding: var(--vp-space-sm);
+}
+
+.card[data-padding='md'] {
+  padding: var(--vp-space-md);
+}
+
+.card[data-padding='lg'] {
+  padding: var(--vp-space-lg);
+}
+
+.card[data-interactive] {
+  cursor: pointer;
+}
+
+.card[data-interactive]:hover {
+  border-color: var(--vp-color-primary);
+  box-shadow: var(--vp-shadow-lg);
+}
+
+.card[data-interactive]:focus-within {
+  box-shadow: var(--vp-focus-ring);
+}

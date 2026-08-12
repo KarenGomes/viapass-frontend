@@ -1,0 +1,61 @@
+.text {
+  font-family: var(--vp-font-body);
+  margin: 0;
+}
+
+.text[data-variant='caption'] {
+  font-size: var(--vp-font-size-caption);
+  line-height: var(--vp-line-height-caption);
+}
+
+.text[data-variant='bodySm'] {
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+}
+
+.text[data-variant='body'] {
+  font-size: var(--vp-font-size-body);
+  line-height: var(--vp-line-height-body);
+}
+
+.text[data-variant='titleSm'] {
+  font-size: var(--vp-font-size-title-sm);
+  line-height: var(--vp-line-height-title-sm);
+}
+
+.text[data-weight='regular'] {
+  font-weight: var(--vp-font-weight-regular);
+}
+.text[data-weight='semibold'] {
+  font-weight: var(--vp-font-weight-semibold);
+}
+.text[data-weight='bold'] {
+  font-weight: var(--vp-font-weight-bold);
+}
+
+.text[data-tone='default'] {
+  color: var(--vp-color-ink-muted);
+}
+.text[data-tone='strong'] {
+  color: var(--vp-color-ink);
+}
+.text[data-tone='subtle'] {
+  color: var(--vp-color-ink-subtle);
+}
+.text[data-tone='inverse'] {
+  color: var(--vp-color-ink-on-dark);
+}
+.text[data-tone='brand'] {
+  color: var(--vp-color-primary);
+}
+.text[data-tone='danger'] {
+  color: var(--vp-color-danger);
+}
+.text[data-tone='success'] {
+  color: var(--vp-color-success);
+}
+
+.text[data-uppercase] {
+  text-transform: uppercase;
+  letter-spacing: var(--vp-tracking-caps);
+}

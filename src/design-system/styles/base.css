@@ -1,0 +1,40 @@
+/**
+ * Camada base: aplica os tokens ao documento.
+ * Nada além de elementos nativos deve ser estilizado aqui — componentes têm
+ * seus próprios CSS Modules.
+ */
+
+body {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body);
+  line-height: var(--vp-line-height-body);
+  font-weight: var(--vp-font-weight-regular);
+  color: var(--vp-color-ink-muted);
+  background-color: var(--vp-color-surface-muted);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--vp-font-display);
+  color: var(--vp-color-ink);
+  font-weight: var(--vp-font-weight-bold);
+}
+
+strong,
+b {
+  font-weight: var(--vp-font-weight-semibold);
+}
+
+::selection {
+  background-color: var(--vp-color-primary);
+  color: var(--vp-color-primary-contrast);
+}
+
+::placeholder {
+  color: var(--vp-color-ink-subtle);
+  opacity: 1;
+}

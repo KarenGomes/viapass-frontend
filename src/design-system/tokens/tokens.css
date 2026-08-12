@@ -1,0 +1,201 @@
+/**
+ * ViaPass — Design Tokens
+ * =======================
+ * ÚNICA fonte de verdade dos valores visuais da plataforma.
+ *
+ * Regras (ver docs/rules/03-design-system.md):
+ *  - Nenhum valor literal (hex, px de espaçamento, sombra) pode existir fora deste arquivo.
+ *  - Componentes consomem SEMPRE via var(--vp-*).
+ *  - Tokens marcados com [EXTENSÃO] não vieram do Figma; foram derivados para cobrir
+ *    estados que o design ainda não especificou. Estão documentados em docs/design-system.md.
+ *
+ * Origem: Figma "via pass — visão do cliente"
+ *  nós 0:3 (Home), 0:388 (Detalhes do Evento), 1:334 (Mapa de Assentos),
+ *      2:641 (Checkout Final), 2:770 (Checkout Proteção), 2:886 (Checkout Pagamento)
+ */
+
+:root {
+  /* ---------------------------------------------------------------------
+   * 1. Cor — Marca
+   * ------------------------------------------------------------------ */
+  --vp-color-primary: #002b5b;
+  --vp-color-primary-hover: #00204a; /* [EXTENSÃO] escurecimento de 8% */
+  --vp-color-primary-active: #001736; /* [EXTENSÃO] escurecimento de 16% */
+  --vp-color-primary-soft: #edf2f9; /* fundo do método de pagamento selecionado */
+  --vp-color-primary-contrast: #ffffff;
+
+  /* ---------------------------------------------------------------------
+   * 2. Cor — Texto (tinta)
+   * ------------------------------------------------------------------ */
+  --vp-color-ink: #1a1c1c; /* títulos e texto forte */
+  --vp-color-ink-muted: #4d4635; /* corpo de texto e labels secundários */
+  --vp-color-ink-subtle: #5e5e5e; /* placeholders e texto desabilitado */
+  --vp-color-ink-on-dark: #e8e8eb; /* texto sobre imagem/overlay escuro */
+  --vp-color-ink-inverse: #ffffff;
+
+  /* ---------------------------------------------------------------------
+   * 3. Cor — Superfície e borda
+   * ------------------------------------------------------------------ */
+  --vp-color-surface: #ffffff;
+  --vp-color-surface-muted: #f9f9fc; /* fundo das páginas e seções */
+  --vp-color-surface-sunken: #f4f4f6; /* linhas de resumo, assento ocupado */
+  --vp-color-border: #e2e2e5; /* borda padrão de cards, inputs, divisores */
+  --vp-color-border-subtle: #e8e8eb; /* borda do header e do footer */
+  --vp-color-border-strong: #c8c6c5; /* indicadores inativos do carrossel */
+
+  /* ---------------------------------------------------------------------
+   * 4. Cor — Feedback  [EXTENSÃO]
+   * O Figma só define o asterisco de campo obrigatório em vermelho.
+   * Os demais estados existem porque o desafio exige retorno claro na
+   * portaria (válido / inválido / já utilizado / evento errado) e recusa
+   * de pagamento. Contraste AA validado sobre a superfície branca.
+   * ------------------------------------------------------------------ */
+  --vp-color-success: #12704f;
+  --vp-color-success-soft: #e8f5f0;
+  --vp-color-danger: #d92d20;
+  --vp-color-danger-soft: #fdecea;
+  --vp-color-warning: #9a5b06;
+  --vp-color-warning-soft: #fdf3e4;
+  --vp-color-info: var(--vp-color-primary);
+  --vp-color-info-soft: var(--vp-color-primary-soft);
+
+  /* ---------------------------------------------------------------------
+   * 5. Cor — Sobreposição
+   * ------------------------------------------------------------------ */
+  --vp-color-overlay: rgba(0, 0, 0, 0.4); /* imagem lateral do carrossel */
+  --vp-color-overlay-strong: rgba(0, 0, 0, 0.8); /* base do gradiente do hero */
+  --vp-color-overlay-glass: rgba(255, 255, 255, 0.8); /* setas flutuantes */
+
+  /* ---------------------------------------------------------------------
+   * 6. Tipografia — Famílias
+   * Inter para marca e títulos; Source Sans 3 para interface e corpo.
+   * ------------------------------------------------------------------ */
+  --vp-font-display: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+  --vp-font-body: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  /* 6.1 Escala de tamanho / entrelinha (par fixo — nunca use um sem o outro) */
+  --vp-font-size-caption: 0.75rem; /* 12px */
+  --vp-line-height-caption: 1rem; /* 16px */
+  --vp-font-size-body-sm: 0.875rem; /* 14px */
+  --vp-line-height-body-sm: 1.25rem; /* 20px */
+  --vp-font-size-body: 1rem; /* 16px */
+  --vp-line-height-body: 1.5rem; /* 24px */
+  --vp-font-size-title-sm: 1.125rem; /* 18px */
+  --vp-line-height-title-sm: 1.5rem; /* 24px */
+  --vp-font-size-title: 1.5rem; /* 24px */
+  --vp-line-height-title: 2rem; /* 32px */
+  --vp-font-size-display-sm: 2rem; /* 32px */
+  --vp-line-height-display-sm: 2.5rem; /* 40px */
+  --vp-font-size-display: 3rem; /* 48px */
+  --vp-line-height-display: 3.5rem; /* 56px */
+
+  /* 6.2 Peso */
+  --vp-font-weight-regular: 400;
+  --vp-font-weight-semibold: 600;
+  --vp-font-weight-bold: 700;
+
+  /* 6.3 Espaçamento entre letras */
+  --vp-tracking-tight: -0.05em; /* wordmark ViaPass */
+  --vp-tracking-normal: 0;
+  --vp-tracking-wide: 0.05em; /* labels de navegação e rodapé */
+  --vp-tracking-caps: 0.1em; /* badges em caixa alta */
+
+  /* ---------------------------------------------------------------------
+   * 7. Espaçamento — base de 4px
+   * ------------------------------------------------------------------ */
+  --vp-space-2xs: 0.25rem; /* 4px */
+  --vp-space-xs: 0.5rem; /* 8px */
+  --vp-space-sm: 0.75rem; /* 12px */
+  --vp-space-md: 1rem; /* 16px */
+  --vp-space-lg: 1.5rem; /* 24px */
+  --vp-space-xl: 2rem; /* 32px */
+  --vp-space-2xl: 2.5rem; /* 40px */
+  --vp-space-3xl: 3rem; /* 48px */
+  --vp-space-4xl: 4rem; /* 64px */
+
+  /* ---------------------------------------------------------------------
+   * 8. Raio de borda
+   * ------------------------------------------------------------------ */
+  --vp-radius-sm: 4px; /* badges, botões retangulares */
+  --vp-radius-md: 8px; /* cards, inputs, painéis */
+  --vp-radius-lg: 12px; /* [EXTENSÃO] modais e folhas */
+  --vp-radius-pill: 9999px; /* barra de busca, paginação, chips */
+
+  /* ---------------------------------------------------------------------
+   * 9. Elevação
+   * ------------------------------------------------------------------ */
+  --vp-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.05); /* header fixo */
+  --vp-shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.04); /* barra de busca */
+  --vp-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.04); /* card de evento */
+  --vp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --vp-shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.3); /* item ativo do carrossel */
+  --vp-shadow-primary: 0 4px 7.5px rgba(0, 43, 91, 0.2); /* botão primário */
+
+  /* ---------------------------------------------------------------------
+   * 10. Layout
+   * ------------------------------------------------------------------ */
+  --vp-layout-max-width: 1200px;
+  --vp-layout-gutter: var(--vp-space-4xl);
+  --vp-layout-gutter-mobile: var(--vp-space-md);
+  --vp-header-height: 5rem; /* 80px */
+  --vp-control-height-sm: 2rem; /* 32px */
+  --vp-control-height-md: 2.5rem; /* 40px */
+  --vp-control-height-lg: 3rem; /* 48px */
+
+  /* ---------------------------------------------------------------------
+   * 11. Movimento  [EXTENSÃO] — o Figma é estático
+   * ------------------------------------------------------------------ */
+  --vp-duration-fast: 120ms;
+  --vp-duration-normal: 200ms;
+  --vp-duration-slow: 320ms;
+  /* Rotação do spinner. Fica fora do override de movimento reduzido: um
+     indicador de carregamento parado comunica "travou", não "acessível". */
+  --vp-duration-spin: 600ms;
+  --vp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --vp-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* ---------------------------------------------------------------------
+   * 12. Foco — acessibilidade  [EXTENSÃO]
+   * ------------------------------------------------------------------ */
+  --vp-focus-ring-width: 3px;
+  --vp-focus-ring-color: rgba(0, 43, 91, 0.32);
+  --vp-focus-ring: 0 0 0 var(--vp-focus-ring-width) var(--vp-focus-ring-color);
+
+  /* ---------------------------------------------------------------------
+   * 13. Camadas (z-index)
+   * ------------------------------------------------------------------ */
+  --vp-z-base: 0;
+  --vp-z-dropdown: 100;
+  --vp-z-sticky: 200;
+  --vp-z-overlay: 300;
+  --vp-z-modal: 400;
+  --vp-z-toast: 500;
+
+  /* ---------------------------------------------------------------------
+   * 14. Estado — Assento (mapa de assentos, nó 1:334)
+   * ------------------------------------------------------------------ */
+  --vp-seat-size: 1.5rem; /* 24px */
+  --vp-seat-available-bg: var(--vp-color-surface);
+  --vp-seat-available-border: var(--vp-color-primary);
+  --vp-seat-available-ink: var(--vp-color-primary);
+  --vp-seat-selected-bg: var(--vp-color-primary);
+  --vp-seat-selected-border: var(--vp-color-primary);
+  --vp-seat-selected-ink: var(--vp-color-primary-contrast);
+  --vp-seat-occupied-bg: var(--vp-color-surface-sunken);
+  --vp-seat-occupied-border: var(--vp-color-surface-sunken);
+  --vp-seat-occupied-ink: var(--vp-color-ink-subtle);
+  --vp-seat-vip-bg: var(--vp-color-surface);
+  --vp-seat-vip-border: var(--vp-color-primary);
+  --vp-seat-vip-ink: var(--vp-color-primary);
+}
+
+/**
+ * Preferência de movimento reduzido: o sistema inteiro obedece.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vp-duration-fast: 0ms;
+    --vp-duration-normal: 0ms;
+    --vp-duration-slow: 0ms;
+  }
+}

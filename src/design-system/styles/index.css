@@ -1,0 +1,9 @@
+/**
+ * Ponto de entrada único do design system.
+ * A ordem importa: fontes → tokens → reset → base.
+ */
+
+@import './fonts.css';
+@import '../tokens/tokens.css';
+@import './reset.css';
+@import './base.css';

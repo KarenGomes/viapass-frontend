@@ -6,6 +6,20 @@ acrescenta uma entrada aqui — a regra está em
 
 ---
 
+## Estado Atual
+
+> Seção de leitura rápida. A IA lê SÓ isto no início da sessão.
+> O histórico completo está abaixo para consulta quando necessário.
+
+- **Stack**: React 19 + Vite 8 + TypeScript 6
+- **Design system**: 10 primitivos (Button, Input, Card, Badge, Text, Heading, Stack, Divider, StepMarker, Seat) com CSS Modules
+- **Tokens**: extraídos do Figma, fonte única em `tokens.css`. Extensões marcadas com `[EXTENSÃO]`.
+- **Testes**: 109 unitários + 4 guardrails de IA. Cobertura DS: 90%+ linhas, 85%+ branches.
+- **Telas do produto**: nenhuma ainda (por pedido explícito). Vitrine em `src/app/showcase/`.
+- **Verificação**: `npm run verify` passando.
+
+---
+
 ## 2026-08-12 — Fundação do front-end e design system
 
 Primeira entrega. O projeto sobe, o design system está implementado e testado,

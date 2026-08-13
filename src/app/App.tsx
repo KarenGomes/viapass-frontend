@@ -1,12 +1,28 @@
-import { DesignSystemShowcase } from './showcase/DesignSystemShowcase'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { AuthProvider } from '@/shared/auth'
+import { MainLayout } from './layouts'
+import { HomePage } from '@/features/home'
+import { LoginModal } from '@/features/auth'
+import { RegisterPage } from '@/features/auth'
 
 /**
  * Raiz da aplicação.
  *
- * Neste momento renderiza apenas a vitrine do design system. As telas do
- * produto (home, evento, checkout, meus ingressos, portaria) ainda não foram
- * implementadas — ver docs/NEXT-STEPS.md.
+ * Monta o router, o provider de autenticação e o layout principal.
+ * O LoginModal é renderizado globalmente (controlado pelo AuthContext).
  */
 export function App() {
-  return <DesignSystemShowcase />
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <MainLayout>
+          <LoginModal />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/cadastro" element={<RegisterPage />} />
+          </Routes>
+        </MainLayout>
+      </AuthProvider>
+    </BrowserRouter>
+  )
 }

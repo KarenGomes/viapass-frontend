@@ -63,7 +63,7 @@ export const HeroBanner = ({ events }: HeroBannerProps) => {
                 <Badge className={styles.badge}>DESTAQUE EXCLUSIVO</Badge>
                 <h1 className={styles.title}>{event.name}</h1>
                 {event.description && (
-                  <Text className={styles.description}>
+                  <Text className={styles.description} tone="inverse">
                     {event.description.length > 100 ? `${event.description.slice(0, 100)}...` : event.description}
                   </Text>
                 )}

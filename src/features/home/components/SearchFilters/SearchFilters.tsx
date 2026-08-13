@@ -56,7 +56,7 @@ export const SearchFilters = ({ onFilter }: SearchFiltersProps) => {
       </div>
 
       <Button type="submit" variant="primary" className={styles.submitButton}>
-        Filtros
+        Filtrar
       </Button>
     </form>
   );

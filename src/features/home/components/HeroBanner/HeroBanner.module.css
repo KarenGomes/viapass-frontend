@@ -62,12 +62,13 @@
   font-size: 2.5rem;
   margin: 0 0 var(--vp-space-xs) 0;
   line-height: 1.2;
+  color: var(--vp-color-primary-contrast);
 }
 
 .description {
   margin: 0 0 var(--vp-space-md) 0;
   font-family: var(--vp-font-body);
-  color: var(--vp-color-ink-on-dark);
+  color: var(--vp-color-primary-contrast);
 }
 
 .date {
@@ -77,6 +78,7 @@
   display: flex;
   align-items: center;
   gap: var(--vp-space-xs);
+  color: var(--vp-color-primary-contrast);
 }
 
 .buyButton {

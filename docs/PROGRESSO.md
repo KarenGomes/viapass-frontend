@@ -12,15 +12,103 @@ acrescenta uma entrada aqui — a regra está em
 > O histórico completo está abaixo para consulta quando necessário.
 
 - **Stack**: React 19 + Vite 8 + TypeScript 6
-- **Design system**: 15 primitivos (Badge, Button, Card, Divider, DropdownMenu, Heading, Icon, Input, Modal, Pagination, Seat, Skeleton, Stack, StepMarker, Text) com CSS Modules
+- **Design system**: 16 primitivos (Alert, Badge, Button, Card, Divider, DropdownMenu, Heading, Icon, Input, Modal, Pagination, Seat, Skeleton, Stack, StepMarker, Text) com CSS Modules
 - **Tokens**: extraídos do Figma, fonte única em `tokens.css`. Extensões marcadas com `[EXTENSÃO]`.
-- **Testes**: 287 no total (unitários + 4 guardrails de IA). Cobertura DS: 90%+ linhas, 85%+ branches.
+- **Testes**: 318 no total (unitários + 4 guardrails de IA). Cobertura DS: 90%+ linhas, 85%+ branches.
 - **Telas**: home, detalhe, assentos, checkout, meus ingressos, histórico, favoritos, meus eventos, portaria, cadastro.
 - **Papéis**: menu e rotas por `role` — cliente, organizador e portaria. O cadastro escolhe o papel.
 - **Rotas protegidas**: `/eventos/:id/assentos`, `/checkout/:orderId`, `/meus-pedidos` via `RequireAuth`.
 - **Cache**: `src/shared/query` — store próprio com `useSyncExternalStore`. Listagem semeia o detalhe.
 - **Dados de domínio**: `src/shared/api/domain/` (events, orders, tickets). Feature não importa feature — guardrail reprova.
-- **Verificação**: `npm run verify` passando (front 287, back 146).
+- **Verificação**: `npm run verify` passando (front 318, back 153).
+
+---
+
+## 2026-08-14 — READMEs alinhados ao estado real e descrição vazia
+
+### Feito
+
+- README do front-end e do back-end com seção **"O que está pronto"**, ligando
+  cada requisito do desafio à tela ou ao módulo que o atende.
+- `EventDescription` passou a exibir "Sem descrição disponível." no lugar de
+  sumir com a seção.
+
+### Decisões
+
+**Os dois READMEs descreviam um projeto que não existe mais.** Estavam
+congelados na fase de fundação e afirmavam o contrário do que foi entregue: o
+do front-end dizia "nenhuma tela de produto implementada" e "sem integração com
+back-end"; o do back-end, "nenhum módulo de negócio foi implementado" e "a
+única rota funcional é `GET /api/health`". Quem lesse concluiria que quase nada
+foi feito. Os números também estavam parados — 178 e 45 testes, contra 318 e
+153 reais.
+
+**Requisito → onde vive.** As duas seções novas são tabelas que apontam cada
+item do PDF do desafio para a rota ou o módulo correspondente, em vez de
+descrever capacidades soltas. O avaliador confere sem caçar no código.
+
+**Seção de descrição em vez de nada.** Devolver `null` deixava a coluna
+esquerda vazia ao lado do card de compra — a grade tem duas colunas e a célula
+continuava ocupando espaço. O buraco parecia falha de carregamento. O caso não
+é raro: **nenhum** dos 30 eventos do catálogo tem descrição, porque a
+Ticketmaster não devolve `info` nem `pleaseNote` no catálogo brasileiro.
+
+### Verificação
+
+`npm run verify` — 318 testes (eram 312). Conferido no navegador em evento sem
+descrição, e que evento com texto segue com dobra e "Ler mais".
+
+---
+
+## 2026-08-14 — Compra em evento de pista
+
+A tela de assentos barrava evento por quantidade com um aviso de "ainda não
+implementada": o cliente chegava até ali e não tinha como comprar. Agora compra.
+
+### Feito
+
+- `Alert` no design system — aviso em bloco, com tons info/warning/danger/success.
+- `GeneralAdmissionMap` — grade ilustrativa para pista, com o aviso em laranja.
+- `SeatSelectionPage` passou a atender os dois tipos de evento.
+- `ReservationSummary` deixou de escrever "Fileira , Assento " em pista.
+
+### Decisões
+
+**A grade é ilustrativa e o aviso diz isso.** Em pista não existe lugar
+marcado: o back-end guarda N ingressos idênticos e entrega qualquer um livre
+(`reserveAnySeats`), e por isso o endpoint de mapa devolve só a contagem. A
+grade aparece porque comunica lotação melhor que um número solto — dá para ver
+quanto já saiu — mas o aviso em laranja, acima dela, diz que as posições não
+representam o lugar real e que a compra é por setor e quantidade.
+
+**Clique vira quantidade, não posição.** O pedido de pista viaja como
+`quantity`; nenhum id da grade chega ao servidor. Mandar ids escolhidos seria
+encenação, já que a reserva de pista ignora posição.
+
+**`onAdd`/`onRemove` em vez de `onChange(total)`.** A primeira versão devolvia
+`selectedCount + 1`, valor lido na renderização atual: três cliques antes do
+React re-renderizar calculavam todos a partir do mesmo número, e a seleção
+terminava em 1 em vez de 3. Apareceu ao testar no navegador. Com a soma do lado
+de quem guarda o estado, o problema deixa de existir.
+
+**Rótulo acessível com o número da posição.** Sem ele, centenas de botões
+ficariam com o mesmo nome e a grade seria impossível de percorrer no teclado ou
+no leitor de tela. O texto diz "posição ilustrativa" para o número não sugerir
+lugar marcado.
+
+### Ficou de fora
+
+- A grade desenha uma posição por ingresso do lote — 400 botões num evento
+  grande. Funciona, mas um seletor de quantidade com prévia resumida seria mais
+  leve; fica registrado em NEXT-STEPS.
+- `PROTECTION_UNIT_PRICE` continua duplicando a constante do back-end.
+
+### Verificação
+
+`npm run verify` — lint, tipos e 312 testes (eram 293). Fluxo real conferido no
+navegador: pedido criado com 6 ingressos de pista, R$ 726,00, capacidade do
+evento caindo de 320 para 314. Evento com mapa de assentos segue mostrando
+fileira e assento reais.
 
 ---
 

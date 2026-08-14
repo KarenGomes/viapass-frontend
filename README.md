@@ -2,9 +2,30 @@
 
 Front-end da plataforma de eventos e ingressos ViaPass (Desafio Elite Dev).
 
-> **Estado atual:** fluxo do cliente completo — navegar, ver evento, escolher
-> assento, pagar (simulado) e consultar pedidos.
-> Ver [`docs/PROGRESSO.md`](docs/PROGRESSO.md) para as decisões.
+> **Estado atual:** todas as telas do desafio estão implementadas e integradas
+> ao back-end. 10 rotas, 3 papéis de usuário, 312 testes passando.
+
+---
+
+## O que está pronto
+
+Cada requisito de front-end do desafio e a tela que o atende.
+
+| Requisito do desafio | Situação | Rota |
+| --- | --- | --- |
+| Navegação e busca de eventos, com data, local e preço | ✅ | `/` — carrossel, filtro por cidade e data, paginação |
+| Criação e gerenciamento de eventos pelo organizador | ✅ | `/meus-eventos` — criar, editar, publicar, conferir ocupação |
+| Reserva com mapa de assentos (cinema, teatro) | ✅ | `/eventos/:id/assentos` — mapa com setores, fileiras e zoom |
+| Reserva por quantidade (pista) | ✅ | mesma rota — grade ilustrativa com aviso de lugar não marcado |
+| Pagamento simulado, com confirmação **e** recusa | ✅ | `/checkout/:orderId` — 3 etapas; cartão final `0000` recusa |
+| "Meus ingressos" com o código em QR | ✅ | `/meus-ingressos` |
+| Portaria com retorno claro | ✅ | `/portaria` — válido, inválido, já utilizado, evento errado |
+| Leitura do QR pela câmera, com digitação manual | ✅ | `/portaria` |
+
+O desafio pedia mapa de assentos **ou** quantidade; os dois estão implementados.
+
+Telas além do pedido: `/favoritos`, `/historico-de-compras` e `/cadastro` com
+escolha de papel.
 
 ---
 
@@ -12,10 +33,11 @@ Front-end da plataforma de eventos e ingressos ViaPass (Desafio Elite Dev).
 
 Requisitos: Node 20+ (desenvolvido com 22.14) e npm 10+.
 
-**O back-end precisa estar no ar**, senão a aplicação sobe sem dados:
+**O back-end precisa estar no ar**, senão a aplicação sobe sem dados. Ele já
+aplica as migrations e popula o banco sozinho na subida:
 
 ```bash
-cd ../viapass-backend && docker compose up -d && docker compose exec api npm run seed
+cd ../viapass-backend && docker compose up -d
 ```
 
 Depois:
@@ -68,10 +90,14 @@ digite o código. Uma segunda tentativa com o mesmo código devolve
 
 ### Percorrendo o fluxo
 
-1. Na home, clique em **Gala na Ópera** (é o evento com mapa de assentos).
+1. Na home, abra um evento. O catálogo tem os dois tipos de reserva — 12 com
+   mapa de assentos e 18 por quantidade — e a tela de compra mostra qual é:
+   **"Selecione seus assentos"** (mapa) ou **"Escolha a quantidade"** (pista).
+   *Com mapa:* **New Order - São Paulo**, **mgk - São Paulo**.
+   *Por quantidade:* **Caetano Veloso - Cine Lido**, **Sepultura**.
 2. **Comprar ingressos** → o login é exigido a partir daqui.
-3. Escolha até 8 assentos no mapa e clique em **Prosseguir para pagamento**.
-   Os lugares ficam reservados neste momento.
+3. Escolha até 8 ingressos e clique em **Prosseguir para pagamento**. Os
+   lugares ficam reservados neste momento.
 4. Percorra as três etapas do checkout.
 5. Em **Pagamento**, o gateway é simulado:
 
@@ -108,16 +134,20 @@ Não há variáveis de ambiente ainda — não existe integração com back-end.
 
 ---
 
-## O que existe
+## Design system
 
-**Design system completo**, extraído do Figma *via pass — visão do cliente*:
+Extraído do Figma *via pass — visão do cliente*:
 
 - Tokens de cor, tipografia, espaçamento, raio, elevação, layout, movimento,
   foco, camadas e estados de assento — todos em
   `src/design-system/tokens/tokens.css`.
-- Dez primitivos: `Button`, `Input`, `Card`, `Badge`, `Text`, `Heading`,
-  `Stack`, `Divider`, `StepMarker`, `Seat`.
+- Dezesseis primitivos: `Alert`, `Badge`, `Button`, `Card`, `Divider`,
+  `DropdownMenu`, `Heading`, `Icon`, `Input`, `Modal`, `Pagination`, `Seat`,
+  `Skeleton`, `Stack`, `StepMarker`, `Text`.
 - Fontes Inter e Source Sans 3 auto-hospedadas.
+
+Nenhum valor visual literal vive fora de `tokens.css` — há teste que reprova
+hex, `rgb()` ou px fora da escala em CSS de componente.
 
 Referência completa em [`docs/design-system.md`](docs/design-system.md).
 
@@ -135,10 +165,11 @@ Referência completa em [`docs/design-system.md`](docs/design-system.md).
 
 ```
 src/
-├── app/            Composição, roteamento (futuro), vitrine temporária
+├── app/            Composição, roteamento, layouts (header e footer)
 ├── design-system/  Tokens, estilos globais, primitivos, utilitários
-├── features/       Fatias verticais do produto (ainda vazio)
-├── shared/         Utilitários transversais (ainda vazio)
+├── features/       Fatias verticais: home, events, booking, checkout,
+│                   tickets, orders, favorites, organizer, gate, auth
+├── shared/         API, cache de queries, auth, formatação, favoritos
 └── test/           Setup do Vitest
 ```
 
@@ -149,7 +180,7 @@ Detalhes em [`docs/rules/02-arquitetura.md`](docs/rules/02-arquitetura.md).
 
 ## Testes
 
-**178 testes**, em duas suítes com propósitos diferentes:
+**312 testes**, em duas suítes com propósitos diferentes:
 
 **Unitários** (`src/**/*.test.tsx`) — comportamento e acessibilidade de cada
 primitivo. Papel acessível, teclado, estados negativos.
@@ -186,16 +217,22 @@ design system. Testes de comportamento não pegam isso.
 
 ## Limitações conhecidas
 
-- **Nenhuma tela de produto implementada.** Intencional. A vitrine em
-  `src/app/showcase/` não é a aplicação.
-- **Sem integração com back-end.** `viapass-backend/` está vazia; o contrato de
-  API ainda não existe.
+- **Filtro da home com problema de usabilidade** em telas menores: o texto é
+  cortado. Registrado em [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md).
+- **Usuário deslogado consegue favoritar.** O favorito é salvo só no navegador
+  (`localStorage`), sem vínculo com a conta. O certo seria pedir login.
+- **Mapa de assentos sempre em formato de teatro** — palco, plateias e
+  mezanino — mesmo em festival ou arena. O layout não se adapta ao tipo de
+  evento.
+- **Nenhum evento do catálogo tem descrição.** A Ticketmaster não retorna
+  `info` nem `pleaseNote` nos eventos brasileiros, então a seção da página de
+  evento exibe "Sem descrição disponível.".
 - **Três telas sem design no Figma** — meus ingressos, portaria e painel do
-  organizador. Serão construídas a partir dos tokens.
+  organizador. Construídas a partir dos tokens.
 - **Cores de sucesso, erro e aviso foram derivadas**, não vieram do Figma.
-  Marcadas como `[EXTENSÃO]` em `tokens.css` e pendentes de validação.
-- **Layout desktop apenas.** Os nós do Figma são desktop; o mapa de assentos em
-  tela pequena é um problema em aberto.
+  Marcadas como `[EXTENSÃO]` em `tokens.css`.
+- **Responsividade revisada, não exaustiva.** O mapa de assentos em tela
+  pequena continua sendo o ponto mais frágil.
 - **O arquivo do Figma não tem variables publicadas.** Os tokens foram
   extraídos do código de referência e das capturas, e a escala normalizada é
   decisão de implementação — travada por teste de contrato.

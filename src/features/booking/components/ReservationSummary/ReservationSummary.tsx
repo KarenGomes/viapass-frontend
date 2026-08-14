@@ -37,7 +37,7 @@ export function ReservationSummary({
 
       {seats.length === 0 ? (
         <Text variant="bodySm" tone="subtle" className={styles.empty}>
-          Escolha os assentos no mapa ao lado para começar.
+          Escolha os ingressos ao lado para começar.
         </Text>
       ) : (
         <ul className={styles.seats} role="list">
@@ -49,10 +49,7 @@ export function ReservationSummary({
                     {seat.section ?? 'Pista'}
                   </Text>
                   <Text as="span" variant="body" weight="semibold" tone="strong">
-                    Fileira {seat.row}, Assento {seat.number}
-                  </Text>
-                  <Text as="span" variant="caption" tone="subtle">
-                    Adulto Padrão
+                    {describeSeat(seat)}
                   </Text>
                 </div>
 
@@ -60,7 +57,7 @@ export function ReservationSummary({
                   type="button"
                   className={styles.remove}
                   onClick={() => onRemove(seat)}
-                  aria-label={`Remover fileira ${seat.row}, assento ${seat.number}`}
+                  aria-label={`Remover ${describeSeat(seat)}`}
                 >
                   ×
                 </button>
@@ -83,7 +80,7 @@ export function ReservationSummary({
 
       <div className={styles.totalRow}>
         <Text variant="bodySm" tone="default">
-          Total ({seats.length} {seats.length === 1 ? 'assento' : 'assentos'})
+          Total ({seats.length} {seats.length === 1 ? 'ingresso' : 'ingressos'})
         </Text>
         <Text as="span" variant="titleSm" weight="bold" tone="strong" className={styles.total}>
           {formatCurrency(total)}
@@ -114,4 +111,19 @@ export function ReservationSummary({
       </Text>
     </Card>
   )
+}
+
+/**
+ * Como o ingresso é descrito na lista.
+ *
+ * Em pista não há fileira nem número — o back-end grava os três campos como
+ * `null` e entrega qualquer lugar do lote. Escrever "Fileira , Assento " ali
+ * não é só feio: promete um lugar marcado que a compra não dá.
+ */
+function describeSeat(seat: SeatInfo): string {
+  if (seat.row && seat.number !== null) {
+    return `Fileira ${seat.row}, Assento ${seat.number}`
+  }
+
+  return 'Entrada sem lugar marcado'
 }

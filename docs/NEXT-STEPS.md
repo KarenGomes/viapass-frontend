@@ -7,6 +7,41 @@ Concluído nesta sessão: `- [x]` · Pendente: `- [ ]`
 
 ---
 
+## Concluído — 2026-08-14 (READMEs e descrição vazia)
+
+- [x] README do front-end e do back-end com seção "O que está pronto"
+- [x] Removidas as afirmações falsas de "nada implementado" nos dois READMEs
+- [x] Contagem de testes e inventário de primitivos corrigidos
+- [x] "Sem descrição disponível." no lugar da seção sumindo
+
+### Surgiu
+
+- [ ] Nenhum dos 30 eventos do catálogo tem descrição — a Ticketmaster não
+      devolve `info` nem `pleaseNote` no Brasil. Avaliar se vale enriquecer a
+      seed com um texto próprio por evento, ou assumir o aviso.
+
+---
+
+## Concluído — 2026-08-14 (compra em evento de pista)
+
+- [x] `Alert` no design system, com tons info/warning/danger/success
+- [x] Grade ilustrativa de pista com aviso em laranja sobre lugar não marcado
+- [x] Compra de pista funcionando ponta a ponta, enviando `quantity`
+- [x] Resumo da reserva sem "Fileira , Assento " em ingresso sem lugar
+- [x] Correção do acúmulo de cliques (`onAdd`/`onRemove` em vez de total)
+
+### Surgiu
+
+- [ ] A grade desenha um botão por ingresso do lote (400 num evento grande).
+      Avaliar um seletor de quantidade com prévia resumida, mantendo o aviso.
+- [ ] `PROTECTION_UNIT_PRICE` em `CheckoutPage.tsx` duplica
+      `CHECKOUT_FEES.PROTECTION_FEE_PER_TICKET` do back-end. Se o back-end
+      mudar, a tela mostra outro valor — expor via API.
+- [ ] Primeiro teste de feature entrou em `src/features/booking`. Definir se a
+      cobertura mínima passa a valer também fora do design system.
+
+---
+
 ## Concluído — 2026-08-12 (fundação)
 
 - [x] Subir React + Vite + TypeScript em `viapass-frontend/`

@@ -30,7 +30,30 @@ export function EventDescription({ description }: EventDescriptionProps) {
     [description],
   )
 
-  if (paragraphs.length === 0) return null
+  /**
+   * Evento sem descrição mantém a seção, com o aviso no lugar do texto.
+   *
+   * Devolver `null` aqui deixava a coluna da esquerda vazia — o layout é uma
+   * grade de duas colunas, e a célula continuava ocupando espaço ao lado do
+   * card de compra. O buraco parecia falha de carregamento; dizer que não há
+   * descrição responde a pergunta que o vazio deixava no ar.
+   *
+   * Boa parte do catálogo real cai neste caso: a Ticketmaster não traz `info`
+   * nem `pleaseNote` na maioria dos eventos.
+   */
+  if (paragraphs.length === 0) {
+    return (
+      <section className={styles.section} aria-labelledby="event-description-title">
+        <Heading level={2} size="displaySm" id="event-description-title">
+          Descrição do evento
+        </Heading>
+
+        <Text variant="body" tone="subtle">
+          Sem descrição disponível.
+        </Text>
+      </section>
+    )
+  }
 
   const [lead, ...rest] = paragraphs
   const isCollapsible = paragraphs.length > COLLAPSED_PARAGRAPHS

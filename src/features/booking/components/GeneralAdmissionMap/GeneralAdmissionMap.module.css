@@ -1,0 +1,30 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--vp-space-sm);
+}
+
+/*
+  Grade fluida em vez de fileiras fixas: como nenhuma posição corresponde a um
+  lugar real, não há geometria a preservar — o que importa é caber na largura
+  disponível sem rolagem horizontal.
+*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--vp-control-height-sm), 1fr));
+  gap: var(--vp-space-2xs);
+  padding: var(--vp-space-md);
+  background-color: var(--vp-color-surface-sunken);
+  border-radius: var(--vp-radius-md);
+}
+
+.seat {
+  inline-size: 100%;
+}

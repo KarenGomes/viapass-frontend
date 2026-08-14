@@ -65,6 +65,23 @@
   --vp-color-overlay: rgba(0, 0, 0, 0.4); /* imagem lateral do carrossel */
   --vp-color-overlay-strong: rgba(0, 0, 0, 0.8); /* base do gradiente do hero */
   --vp-color-overlay-glass: rgba(255, 255, 255, 0.8); /* setas flutuantes */
+  /* [EXTENSÃO] Realce claro sobre fundo escuro — o chip "Parcele em até 12x". */
+  --vp-color-overlay-tint: rgba(255, 255, 255, 0.14);
+
+  /**
+   * [EXTENSÃO] Véu do hero do detalhe do evento (nó 0:388).
+   *
+   * Existe como token único, e não como três cores soltas, porque as paradas
+   * do gradiente só fazem sentido juntas: elas garantem contraste do título
+   * branco independentemente da imagem que o organizador subiu. Separadas,
+   * alguém ajustaria uma e quebraria a legibilidade sem perceber.
+   */
+  --vp-gradient-hero-scrim: linear-gradient(
+    100deg,
+    var(--vp-color-primary) 0%,
+    rgba(0, 43, 91, 0.92) 45%,
+    rgba(0, 43, 91, 0.55) 100%
+  );
 
   /* ---------------------------------------------------------------------
    * 6. Tipografia — Famílias
@@ -153,6 +170,9 @@
   --vp-duration-spin: 600ms;
   --vp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --vp-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* [EXTENSÃO] Desfoque da imagem de fundo do hero — ambientação, não conteúdo. */
+  --vp-blur-backdrop: 24px;
 
   /* ---------------------------------------------------------------------
    * 12. Foco — acessibilidade  [EXTENSÃO]

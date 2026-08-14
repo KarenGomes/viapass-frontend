@@ -1,0 +1,95 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.empty {
+  padding-block: var(--vp-space-lg);
+  text-align: center;
+}
+
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Oito assentos é o teto por pedido; acima de quatro a lista rola. */
+  max-block-size: 22rem;
+  overflow-y: auto;
+}
+
+.seat {
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  overflow: hidden;
+}
+
+.seatHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--vp-space-xs);
+  padding: var(--vp-space-sm);
+}
+
+.seatInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.remove {
+  background: none;
+  border: none;
+  padding: 0 var(--vp-space-2xs);
+  font-size: var(--vp-font-size-title-sm);
+  line-height: 1;
+  color: var(--vp-color-ink-subtle);
+  cursor: pointer;
+  border-radius: var(--vp-radius-sm);
+}
+
+.remove:hover {
+  color: var(--vp-color-danger);
+}
+
+.remove:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+.seatPrice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--vp-space-xs) var(--vp-space-sm);
+  background-color: var(--vp-color-surface-sunken);
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vp-space-xs);
+}
+
+.total {
+  font-size: var(--vp-font-size-display-sm);
+  line-height: var(--vp-line-height-display-sm);
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-2xs);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    position: sticky;
+    top: calc(var(--vp-header-height) + var(--vp-space-lg));
+  }
+}

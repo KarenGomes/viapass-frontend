@@ -1,0 +1,203 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+}
+
+.label {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink);
+}
+
+.textarea,
+.select {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body);
+  color: var(--vp-color-ink);
+  background-color: var(--vp-color-surface);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  padding: var(--vp-space-xs) var(--vp-space-sm);
+}
+
+.select {
+  min-block-size: var(--vp-control-height-md);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.textarea:focus-visible,
+.select:focus-visible {
+  outline: none;
+  border-color: var(--vp-color-primary);
+  box-shadow: var(--vp-focus-ring);
+}
+
+.select:disabled {
+  background-color: var(--vp-color-surface-sunken);
+  cursor: not-allowed;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-md);
+}
+
+.locked {
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-xs);
+  padding: var(--vp-space-sm);
+  background-color: var(--vp-color-warning-soft);
+  color: var(--vp-color-warning);
+  border-radius: var(--vp-radius-sm);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-sm);
+  margin: 0;
+  padding: var(--vp-space-md);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+}
+
+.legend {
+  padding-inline: var(--vp-space-2xs);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-caption);
+  line-height: var(--vp-line-height-caption);
+  font-weight: var(--vp-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--vp-tracking-caps);
+  color: var(--vp-color-primary);
+}
+
+.addSection,
+.removeSection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vp-space-2xs);
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: var(--vp-space-2xs);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  cursor: pointer;
+  border-radius: var(--vp-radius-sm);
+}
+
+.addSection {
+  color: var(--vp-color-primary);
+}
+
+.removeSection {
+  color: var(--vp-color-danger);
+}
+
+.addSection:focus-visible,
+.removeSection:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--vp-space-sm);
+  padding-top: var(--vp-space-xs);
+}
+
+@media (min-width: 768px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.fileInput {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  color: var(--vp-color-ink);
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button {
+  font-family: var(--vp-font-body);
+  font-weight: var(--vp-font-weight-semibold);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-sm);
+  background-color: var(--vp-color-surface);
+  color: var(--vp-color-ink);
+  padding: var(--vp-space-2xs) var(--vp-space-sm);
+  margin-inline-end: var(--vp-space-sm);
+  cursor: pointer;
+}
+
+.fileInput:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.imagePreview {
+  position: relative;
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  overflow: hidden;
+  max-inline-size: 100%; /* max-width não quebra se não usar px mágico */
+  background-color: var(--vp-color-surface-sunken);
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.removeImage {
+  position: absolute;
+  top: var(--vp-space-xs);
+  right: var(--vp-space-xs);
+  background-color: var(--vp-color-ink);
+  color: var(--vp-color-surface);
+  border: none;
+  border-radius: var(--vp-radius-pill);
+  padding: var(--vp-space-2xs) var(--vp-space-sm);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-caption);
+  font-weight: var(--vp-font-weight-bold);
+  cursor: pointer;
+}
+
+.removeImage:hover {
+  background-color: var(--vp-color-primary);
+}

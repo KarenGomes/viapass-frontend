@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DESIGN_SYSTEM_ROOT, SRC_ROOT, collect, tsxFiles } from './helpers/sources'
 
@@ -107,5 +107,83 @@ describe('camadas declaradas existem', () => {
     for (const layer of ['app', 'design-system', 'features', 'shared', 'test']) {
       expect(existsSync(join(SRC_ROOT, layer)), `src/${layer} ausente`).toBe(true)
     }
+  })
+})
+
+/**
+ * FRONTEIRAS ENTRE FEATURES
+ * =========================
+ * Uma feature nunca importa de outra. Código que duas precisam sobe para
+ * `shared/`.
+ *
+ * Esta regra estava escrita no CLAUDE.md desde o início e não era cobrada por
+ * nenhum teste — resultado: catorze imports laterais se acumularam entre
+ * `events`, `booking`, `checkout`, `organizer`, `gate` e `home`, e mexer em
+ * `events` passou a quebrar as outras cinco. Regra sem teste é sugestão.
+ */
+describe('features não se conhecem', () => {
+  const FEATURES_ROOT = join(SRC_ROOT, 'features')
+
+  function featureOf(path: string): string | undefined {
+    return /^src\/features\/([^/]+)\//.exec(path)?.[1]
+  }
+
+  it('nenhuma feature importa de outra feature', () => {
+    const offenders: string[] = []
+
+    for (const file of collect(FEATURES_ROOT, ['.ts', '.tsx'])) {
+      const owner = featureOf(file.path)
+
+      for (const match of file.content.matchAll(/from\s+['"]@\/features\/([^/'"]+)/g)) {
+        const target = match[1]
+
+        if (target && owner && target !== owner) {
+          offenders.push(`${file.path} → @/features/${target}`)
+        }
+      }
+    }
+
+    expect(offenders, 'código compartilhado por 2+ features vai para @/shared').toEqual([])
+  })
+
+  it('nenhuma feature alcança outra por caminho relativo', () => {
+    const offenders: string[] = []
+
+    /**
+     * O caminho é resolvido de verdade, em vez de casar padrão de `../`.
+     * Contar níveis dá falso positivo em import interno legítimo:
+     * `gate/components/X` importando `gate/api` sobe dois níveis e continua
+     * dentro da própria feature.
+     */
+    for (const file of collect(FEATURES_ROOT, ['.ts', '.tsx'])) {
+      const owner = featureOf(file.path)
+
+      if (!owner) continue
+
+      for (const match of file.content.matchAll(/from\s+['"](\.[^'"]*)['"]/g)) {
+        const specifier = match[1]
+
+        if (!specifier) continue
+
+        const resolved = join(dirname(file.absolutePath), specifier)
+        const [target] = relative(FEATURES_ROOT, resolved).split(sep)
+
+        // Fora de `features/` (shared, design-system) ou dentro da própria: ok.
+        if (!target || target === '..' || target === owner) continue
+
+        offenders.push(`${file.path} → features/${target}`)
+      }
+    }
+
+    expect(offenders, 'use @/shared em vez de subir níveis até outra feature').toEqual([])
+  })
+
+  it('o acesso a dados de domínio mora em shared/api', () => {
+    // Se voltar a existir um módulo de query dentro de uma feature consumida
+    // por outras, é sinal de que a camada compartilhada foi contornada.
+    const shared = collect(join(SRC_ROOT, 'shared', 'api'), ['.ts']).map((file) => file.path)
+
+    expect(shared.some((path) => path.includes('domain/events'))).toBe(true)
+    expect(shared.some((path) => path.includes('domain/orders'))).toBe(true)
   })
 })

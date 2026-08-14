@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-xs);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-xs);
+  color: var(--vp-color-ink-muted);
+}
+
+.price {
+  font-size: var(--vp-font-size-title);
+  line-height: var(--vp-line-height-title);
+}
+
+.buy {
+  margin-top: var(--vp-space-xs);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    position: sticky;
+    /* Espaço do header fixo mais uma folga, para não colar no topo. */
+    top: calc(var(--vp-header-height) + var(--vp-space-lg));
+  }
+}

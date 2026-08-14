@@ -1,0 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xl);
+  padding-block: var(--vp-space-lg) var(--vp-space-3xl);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.heroWrapper {
+  width: 100%;
+  padding-inline: var(--vp-space-md);
+  box-sizing: border-box;
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xl);
+  padding-inline: var(--vp-layout-gutter-mobile);
+  max-width: var(--vp-layout-max-width);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .contentContainer {
+    padding-inline: var(--vp-layout-gutter);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-xl);
+  align-items: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+  min-width: 0;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--vp-space-md);
+  padding-block: var(--vp-space-4xl);
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    /* Conteúdo elástico, card de compra com largura fixa de leitura. */
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--vp-space-2xl);
+  }
+}

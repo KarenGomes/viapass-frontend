@@ -19,10 +19,12 @@ describe('StepMarker', () => {
     expect(screen.getByText('3')).toBeInTheDocument()
   })
 
-  it('troca o número por um check quando concluída, sem perder o número no texto acessível', () => {
-    render(<StepMarker step={1} state="complete" label="Recebimento do ingresso" />)
+  it('troca o número por um ícone de check quando concluída, sem perder o número no texto acessível', () => {
+    const { container } = render(
+      <StepMarker step={1} state="complete" label="Recebimento do ingresso" />,
+    )
 
-    expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByText(/Etapa 1/)).toBeInTheDocument()
   })
 

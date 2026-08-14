@@ -1,0 +1,110 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-lg);
+  max-width: var(--vp-layout-max-width);
+  margin-inline: auto;
+  width: 100%;
+  padding: var(--vp-space-2xl) var(--vp-layout-gutter-mobile) var(--vp-space-3xl);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--vp-space-md);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cover {
+  block-size: var(--vp-space-4xl);
+  background-color: var(--vp-color-primary);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+  padding: var(--vp-space-md);
+  flex: 1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--vp-space-xs);
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vp-space-2xs);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  color: var(--vp-color-ink-muted);
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vp-space-xs);
+  padding-block: var(--vp-space-2xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vp-space-xs);
+  /* Empurra as ações para o rodapé do card, alinhando entre cards de altura
+     diferente. */
+  margin-top: auto;
+  padding-top: var(--vp-space-xs);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-inline: var(--vp-layout-gutter);
+  }
+
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

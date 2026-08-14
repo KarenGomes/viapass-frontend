@@ -1,0 +1,36 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.submitBtn {
+  width: 100%;
+}
+
+.error {
+  color: var(--vp-color-danger);
+  font-size: var(--vp-font-size-body-sm);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--vp-space-xs);
+  margin-top: var(--vp-space-sm);
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--vp-color-primary);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

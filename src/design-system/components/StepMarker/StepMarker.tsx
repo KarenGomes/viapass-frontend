@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import { cx } from '../../utils'
+import { Icon } from '../Icon'
 import styles from './StepMarker.module.css'
 
 export type StepState = 'idle' | 'active' | 'complete'
@@ -25,7 +26,7 @@ export function StepMarker({ step, state = 'idle', label, className, ...rest }: 
     <span className={cx(styles.marker, className)} data-state={state} {...rest}>
       <span className={styles.visuallyHidden}>{`Etapa ${step}, ${label}, ${stateLabel}`}</span>
       <span aria-hidden="true" className={styles.glyph}>
-        {state === 'complete' ? '✓' : step}
+        {state === 'complete' ? <Icon name="check" size="sm" /> : step}
       </span>
     </span>
   )

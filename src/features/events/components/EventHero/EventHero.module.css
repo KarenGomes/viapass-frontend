@@ -1,0 +1,165 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-primary);
+  padding: var(--vp-space-2xl) var(--vp-space-lg);
+}
+
+/*
+  A imagem do evento entra desfocada e ampliada: serve de ambientação sem
+  competir com o texto. O `scale` cobre a borda que o blur deixaria transparente.
+*/
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--vp-blur-backdrop));
+  transform: scale(1.1);
+  z-index: var(--vp-z-base);
+}
+
+/*
+  Gradiente por cima da imagem. Sem ele, uma foto clara deixaria o título
+  branco ilegível — e o contraste passa a depender da imagem que o organizador
+  subiu, o que não é aceitável.
+*/
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--vp-gradient-hero-scrim);
+  z-index: var(--vp-z-base);
+}
+
+.content {
+  position: relative;
+  z-index: var(--vp-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+  max-width: 44rem;
+}
+
+.segment {
+  align-self: flex-start;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-sm);
+  margin: 0;
+  color: var(--vp-color-ink-on-dark);
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vp-space-xs);
+}
+
+.factIcon {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--vp-color-ink-on-dark);
+}
+
+.factValue {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body);
+  line-height: var(--vp-line-height-body);
+  color: var(--vp-color-ink-inverse);
+}
+
+.factNote {
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  color: var(--vp-color-ink-on-dark);
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vp-space-sm);
+  padding-top: var(--vp-space-xs);
+}
+
+/*
+  Selo informativo, não botão: não há ação por trás dele. Por isso é um `span`
+  com aparência de chip, e não um `button` que não faz nada ao ser clicado.
+*/
+.installments {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vp-space-xs);
+  padding: var(--vp-space-xs) var(--vp-space-sm);
+  border-radius: var(--vp-radius-sm);
+  background-color: var(--vp-color-overlay-tint);
+  color: var(--vp-color-ink-inverse);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vp-space-xs);
+  padding: var(--vp-space-xs) var(--vp-space-md);
+  border-radius: var(--vp-radius-sm);
+  border: 1px solid transparent;
+  background-color: var(--vp-color-surface);
+  color: var(--vp-color-primary);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--vp-tracking-wide);
+  cursor: pointer;
+  transition: background-color var(--vp-duration-fast) var(--vp-ease-standard);
+}
+
+.shareButton:hover {
+  background-color: var(--vp-color-primary-soft);
+}
+
+.shareButton:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: var(--vp-space-3xl) var(--vp-space-3xl);
+    min-block-size: 30rem;
+    display: flex;
+    align-items: center;
+  }
+}

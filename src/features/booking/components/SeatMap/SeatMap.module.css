@@ -1,0 +1,69 @@
+.map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-lg);
+  /* Mapa largo em tela estreita rola na horizontal, sem espremer os assentos. */
+  overflow-x: auto;
+  padding-bottom: var(--vp-space-xs);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--vp-space-4xl);
+  border: 1px solid var(--vp-color-primary);
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-surface-sunken);
+  letter-spacing: var(--vp-tracking-caps);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-xs);
+  align-items: center;
+}
+
+.sectionName {
+  letter-spacing: var(--vp-tracking-caps);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-xs);
+}
+
+.rowLabel {
+  inline-size: var(--vp-space-md);
+  text-align: center;
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-caption);
+  line-height: var(--vp-line-height-caption);
+  color: var(--vp-color-ink-subtle);
+  flex-shrink: 0;
+}
+
+.seats {
+  display: flex;
+  gap: var(--vp-space-2xs);
+}
+
+/*
+  O zoom escala só o assento. Mudar `inline-size`/`block-size` mantém o alvo
+  de clique alinhado ao que se vê — o que `transform: scale` no container não
+  garantiria.
+*/
+.seat {
+  inline-size: calc(var(--vp-seat-size) * var(--seat-scale, 1));
+  block-size: calc(var(--vp-seat-size) * var(--seat-scale, 1));
+  transition: inline-size var(--vp-duration-fast) var(--vp-ease-standard),
+    block-size var(--vp-duration-fast) var(--vp-ease-standard);
+}

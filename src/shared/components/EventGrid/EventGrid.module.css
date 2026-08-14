@@ -1,0 +1,112 @@
+.container {
+  padding: var(--vp-space-xl) var(--vp-space-md);
+  max-width: var(--vp-layout-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  margin-bottom: var(--vp-space-lg);
+}
+
+.title {
+  margin-bottom: var(--vp-space-xs);
+  color: var(--vp-color-ink);
+}
+
+.subtitle {
+  color: var(--vp-color-ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-lg);
+}
+
+/*
+  Duas densidades para a mesma grade: a home dá espaço a cards altos com
+  descrição; os favoritos são uma vitrine de reconhecimento, onde cabem mais
+  cards e a capa faz o trabalho.
+*/
+@media (min-width: 768px) {
+  .grid[data-density='comfortable'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid[data-density='compact'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--vp-space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid[data-density='compact'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*
+  O esqueleto acompanha o card quadrado. A regra equivalente do card real mora
+  em `EventCard.module.css`: CSS Module não alcança a classe de outro
+  componente, então a densidade viaja por prop e cada um estiliza o que é seu.
+*/
+.grid[data-density='compact'] .skeletonImage {
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--vp-space-3xl);
+  color: var(--vp-color-ink-muted);
+  font-family: var(--vp-font-body);
+}
+
+/* Fallback skeleton styles if DS skeleton is unavailable/complex to import */
+.skeleton {
+  background-color: var(--vp-color-surface);
+  border-radius: var(--vp-radius-md);
+  box-shadow: var(--vp-shadow-md);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.skeletonImage {
+  height: 12.5rem;
+  background-color: var(--vp-color-surface-sunken);
+  animation: pulse 1.5s infinite;
+}
+
+.skeletonContent {
+  padding: var(--vp-space-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-sm);
+}
+
+.skeletonTitle {
+  height: 1.5rem;
+  width: 80%;
+  background-color: var(--vp-color-surface-sunken);
+  border-radius: var(--vp-radius-sm);
+  animation: pulse 1.5s infinite;
+}
+
+.skeletonDesc {
+  height: 1rem;
+  width: 100%;
+  background-color: var(--vp-color-surface-sunken);
+  border-radius: var(--vp-radius-sm);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}

@@ -1,0 +1,97 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vp-space-sm);
+}
+
+.method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-2xs);
+  padding: var(--vp-space-sm);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--vp-duration-fast) var(--vp-ease-standard),
+    background-color var(--vp-duration-fast) var(--vp-ease-standard);
+}
+
+.method:hover {
+  border-color: var(--vp-color-primary);
+}
+
+.method[data-selected] {
+  border-color: var(--vp-color-primary);
+  background-color: var(--vp-color-primary-soft);
+}
+
+.method:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+.methodIcon {
+  color: var(--vp-color-primary);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-md);
+}
+
+.installments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+}
+
+.label {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink);
+}
+
+.select {
+  min-block-size: var(--vp-control-height-md);
+  padding-inline: var(--vp-space-sm);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-surface);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body);
+  color: var(--vp-color-ink);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--vp-color-primary);
+  box-shadow: var(--vp-focus-ring);
+}
+
+.altNote {
+  padding: var(--vp-space-md);
+  background-color: var(--vp-color-surface-sunken);
+  border-radius: var(--vp-radius-md);
+}
+
+.disclaimer {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

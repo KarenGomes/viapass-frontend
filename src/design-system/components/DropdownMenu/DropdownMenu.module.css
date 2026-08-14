@@ -1,0 +1,63 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.triggerWrapper {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--vp-space-xs));
+  background-color: var(--vp-color-surface);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  box-shadow: var(--vp-shadow-lg);
+  z-index: var(--vp-z-dropdown);
+  min-width: 12.5rem;
+  padding: var(--vp-space-xs) 0;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn var(--vp-duration-fast) ease-out;
+}
+
+.menu[data-align="left"] {
+  left: 0;
+}
+
+.menu[data-align="right"] {
+  right: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--vp-space-sm) var(--vp-space-md);
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--vp-color-ink);
+  font-family: var(--vp-font-body);
+  font-size: 1rem;
+  transition: background-color var(--vp-duration-fast);
+}
+
+.item:hover {
+  background-color: var(--vp-color-surface-sunken);
+}
+
+.icon {
+  margin-right: var(--vp-space-sm);
+  display: flex;
+  align-items: center;
+  color: var(--vp-color-ink-subtle);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(calc(var(--vp-space-2xs) * -1)); }
+  to { opacity: 1; transform: translateY(0); }
+}

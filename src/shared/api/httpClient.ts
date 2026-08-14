@@ -54,9 +54,7 @@ async function request<T>(
     }
   }
 
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  };
+  const headers: Record<string, string> = {};
 
   const token = getToken();
   if (token) {
@@ -69,7 +67,13 @@ async function request<T>(
   };
 
   if (body) {
-    options.body = JSON.stringify(body);
+    if (body instanceof FormData) {
+      options.body = body;
+      // Não definir 'Content-Type' para FormData, o fetch define automaticamente com o boundary correto.
+    } else {
+      headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body);
+    }
   }
 
   try {

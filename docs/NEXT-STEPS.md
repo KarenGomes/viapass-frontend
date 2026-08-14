@@ -7,7 +7,7 @@ Concluído nesta sessão: `- [x]` · Pendente: `- [ ]`
 
 ---
 
-## Concluído — 2026-08-12
+## Concluído — 2026-08-12 (fundação)
 
 - [x] Subir React + Vite + TypeScript em `viapass-frontend/`
 - [x] Extrair os design tokens dos seis nós do Figma
@@ -17,63 +17,84 @@ Concluído nesta sessão: `- [x]` · Pendente: `- [ ]`
 - [x] Escrever as suítes de guarda de IA
 - [x] Escrever `CLAUDE.md` e as rules em `docs/rules/`
 
+## Concluído — 2026-08-13 (aplicação)
+
+Este arquivo estava descrevendo o projeto do primeiro dia: listava como
+pendente o roteador, o cliente HTTP, a autenticação e **todas** as telas, que já
+existem há várias sessões. Quem o lesse refaria trabalho pronto. Corrigido
+abaixo.
+
+### Fundação
+
+- [x] `react-router-dom` com rotas públicas, protegidas e guarda por papel
+- [x] `src/shared/api/httpClient.ts` com base URL por ambiente, token e
+      normalização de erro
+- [x] `src/shared/auth` — contexto de sessão, refresh e os três papéis
+- [x] `src/shared/query` — cache com `useSyncExternalStore`, semeadura,
+      *stale-while-revalidate* e invalidação por prefixo
+- [x] `src/shared/api/domain/` — acesso a dados de evento, pedido e ingresso
+      num só lugar, com guardrail proibindo import entre features
+
+### Primitivos entregues
+
+`Badge` · `Button` · `Card` · `Divider` · `DropdownMenu` · `Heading` · `Icon` ·
+`Input` · `Modal` · `Pagination` · `Seat` · `Skeleton` · `Stack` ·
+`StepMarker` · `Text`
+
+### Telas entregues
+
+- [x] **Home** — carrossel de três posições, busca, filtros e paginação
+- [x] **Detalhes do evento** — abre do cache semeado pela listagem
+- [x] **Seleção de assentos** — mapa, resumo e reserva com trava anti-*overselling*
+- [x] **Checkout** em três etapas, com confirmação **e recusa** do pagamento
+- [x] **Meus ingressos** — expansor por evento com o QR de cada ingresso
+- [x] **Histórico de compras** — auditoria dos pedidos
+- [x] **Eventos favoritados** — grade compacta com confirmação ao descurtir
+- [x] **Portaria** — câmera via `BarcodeDetector`, digitação manual e os quatro
+      retornos; ingresso validado não reescaneia
+- [x] **Meus eventos** (organizador) — grade paginada, criar, editar e ocupação
+- [x] **Cadastro** com escolha de visão (cliente, organizador, portaria)
+
+## Concluído — 2026-08-14 (ajustes)
+
+- [x] Corrigir encolhimento ("shrink-wrapping") do grid na Home ao ter 1 resultado
+- [x] Adicionar botão de fechar nos modais globais
+- [x] Melhorar fluxos de recarregamento no login (mesma página) e logout (home)
+- [x] Adicionar atalhos visíveis no topo para papéis específicos (organizador e portaria)
+
 ---
 
-## 1 — Fundação que falta antes das telas
+## 1 — Primitivos que ainda faltam
 
-- [ ] Adicionar `react-router` e criar `src/app/routes.tsx` com as rotas
-      públicas (`/`, `/eventos/:id`) e protegidas por papel
-      (`/organizador`, `/meus-ingressos`, `/portaria`)
-- [ ] Criar `src/shared/api/httpClient.ts` com base URL por variável de
-      ambiente, envio do token e normalização de erro
-- [ ] Definir o contrato com o back-end (endpoints, formato de erro, formato do
-      token) e versionar em `docs/contrato-api.md`
-- [ ] Criar `src/features/auth` com contexto de sessão e os três papéis
-      (Organizador, Cliente, Portaria)
-- [ ] Adicionar `ErrorBoundary` e uma página de erro usando o design system
+Nenhum bloqueia tela existente; todos substituiriam solução local por peça do
+design system.
 
-## 2 — Primitivos que faltam no design system
+- [ ] `Toast` — hoje o feedback assíncrono é texto na própria tela. Usa
+      `--vp-z-toast`, que já existe em `tokens.css`
+- [ ] `EmptyState` — cada grade escreve o próprio vazio; três variações já
+      divergem no espaçamento
+- [ ] `Select` — os filtros da home e o parcelamento usam `<select>` nativo
+      estilizado por CSS Module local
+- [ ] `Tooltip` — os ícones de informação do resumo do pedido (nó 2:641) ficaram
+      sem explicação
 
-Identificados ao ler as telas do Figma; ainda não implementados:
+## 2 — Qualidade
 
-- [ ] `Select` — parcelamento no checkout (nó 2:886)
-- [ ] `RadioGroup` / `SegmentedControl` — método de pagamento (Cartão/Pix/Boleto)
-- [ ] `Accordion` — etapas do checkout, reaproveitando `StepMarker`
-- [ ] `Modal` / `Dialog` — confirmações, com foco preso e fechamento por `Esc`
-- [ ] `Toast` — feedback de ações assíncronas (usa `--vp-z-toast`)
-- [ ] `Skeleton` — carregamento de listas e do detalhe do evento
-- [ ] `EmptyState` — busca sem resultado
-- [ ] `Tooltip` — ícones de informação do resumo do pedido (nó 2:641)
-
-## 3 — Telas, na ordem de dependência
-
-Ordem escolhida para ter o fluxo inteiro simples antes de qualquer refinamento.
-
-- [ ] **Home** (nó 0:3) — carrossel, barra de busca, grade de cards, paginação
-- [ ] **Detalhes do evento** (nó 0:388) — hero, descrição, setores e preços
-- [ ] **Seleção de assentos** (nó 1:334) — mapa, resumo da reserva, legenda
-- [ ] **Checkout — recebimento** (nó 2:641)
-- [ ] **Checkout — proteção** (nó 2:770)
-- [ ] **Checkout — pagamento** (nó 2:886), com confirmação **e recusa**
-- [ ] **Meus ingressos** — ingresso, QR e link de compartilhamento *(sem design
-      no Figma — precisa ser desenhado)*
-- [ ] **Portaria** — câmera, digitação manual e os quatro retornos: válido,
-      inválido, já utilizado, evento errado *(sem design no Figma)*
-- [ ] **Painel do organizador** — criação e gestão de eventos *(sem design)*
-
-## 4 — Qualidade
-
-- [ ] Testes de integração por fluxo (reserva ponta a ponta com API mockada)
+- [ ] Testes de integração por fluxo (reserva ponta a ponta com API mockada) —
+      hoje a cobertura é de unidade e de guardrail
 - [ ] E2E do caminho crítico: buscar → reservar → pagar → validar na portaria
-- [ ] Auditoria de acessibilidade com `axe` na suíte de testes
-- [ ] Responsividade: os nós do Figma são desktop; definir o comportamento
-      mobile do mapa de assentos, que é o caso mais difícil
+- [ ] Auditoria de acessibilidade com `axe` dentro da suíte
 - [ ] Orçamento de performance (LCP na home, tamanho do bundle)
+- [ ] Cobrir a densidade `compact` do `EventCard` — hoje ela é só CSS, e a regra
+      do projeto proíbe testar CSS. Se virar comportamento (ex.: não renderizar
+      a descrição em vez de escondê-la), passa a ser testável
 
-## 5 — Entrega
+## 3 — Entrega
 
-- [ ] `README` da raiz explicando front + back juntos
-- [ ] Docker Compose subindo front, back e banco
+- [ ] `README` na raiz explicando front + back juntos — hoje cada projeto tem o
+      seu e não há porta de entrada única
+- [ ] Docker Compose subindo front, back e banco. O back já tem o seu em
+      `viapass-backend/docker-compose.yml`; falta o front e um compose de raiz
 - [ ] Deploy na Vercel *(vale 1 ponto na nota do desafio)*
 - [ ] Manter `docs/USO-DE-IA.md` atualizado até a entrega
 
@@ -83,9 +104,9 @@ Ordem escolhida para ter o fluxo inteiro simples antes de qualquer refinamento.
 
 | # | Assunto | Situação |
 | --- | --- | --- |
-| 1 | **Cores de feedback** — sucesso, erro e aviso foram derivadas, não vieram do Figma. A portaria depende delas para os quatro retornos. | Precisa de validação com design |
-| 2 | **Três telas sem design** — meus ingressos, portaria e painel do organizador não existem no Figma. | Serão construídas a partir dos tokens; risco de divergir do que o designer faria |
-| 3 | **Mapa de assentos no mobile** — o nó 1:334 é só desktop. Zoom/pan em tela pequena é o problema mais difícil da interface. | Sem definição |
-| 4 | **Contrato com o back-end** — `viapass-backend/` está vazia. | Bloqueia integração real; telas podem começar com dados mockados |
-| 5 | **Leitura de QR pela câmera** — exige HTTPS e permissão do navegador; falha silenciosamente em contextos inseguros. | Precisa de fallback por digitação desde o início (já é requisito) |
-| 6 | **Escolha entre mapa de assentos e pista** — o desafio permite um dos dois. O Figma tem os dois (setores no nó 0:388, assentos no 1:334). | Decidir escopo antes de começar a fatia `booking` |
+| 1 | **Cores de feedback** — sucesso, erro e aviso foram derivadas, não vieram do Figma. A portaria depende delas para os quatro retornos. | Em uso; ainda sem validação de design |
+| 2 | **Telas sem design** — meus ingressos, portaria, painel do organizador, favoritos e cadastro não existem no Figma. | Construídas a partir dos tokens; podem divergir do que o designer faria |
+| 3 | **Mapa de assentos no mobile** — o layout responde a partir de 1024px, mas **não há zoom nem *pan***. Numa planta grande em tela pequena, os assentos ficam pequenos demais para o toque. | Aberto — é o problema mais difícil que sobrou |
+| 4 | **Favoritos só no navegador** — `localStorage`, sem sincronizar entre dispositivos. Decisão consciente: favoritar não afeta estoque nem pedido. | Fechado por ora; vira trabalho se o requisito mudar |
+| 5 | **Leitura de QR pela câmera** — exige HTTPS e permissão do navegador. | Resolvido com o *fallback* de digitação manual |
+| 6 | **Pagamento fictício** — o gateway é simulado por número de cartão, por requisito do desafio. | Intencional; documentado no README |

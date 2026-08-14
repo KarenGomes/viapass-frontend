@@ -22,7 +22,7 @@ export function LoginModal() {
 
     try {
       await login(email, password);
-      closeLoginModal();
+      window.location.reload();
     } catch (err: any) {
       setError(err.message || 'Erro ao realizar login.');
     } finally {

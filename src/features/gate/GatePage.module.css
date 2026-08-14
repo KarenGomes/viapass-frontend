@@ -1,0 +1,122 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-lg);
+  /* Coluna estreita: a portaria opera no celular, e no desktop uma coluna
+     centrada mantém o veredito no campo de visão. */
+  max-width: 34rem;
+  margin-inline: auto;
+  width: 100%;
+  padding: var(--vp-space-2xl) var(--vp-layout-gutter-mobile) var(--vp-space-3xl);
+  box-sizing: border-box;
+}
+
+.eventPicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+}
+
+.label {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink);
+}
+
+.select {
+  min-block-size: var(--vp-control-height-lg);
+  padding-inline: var(--vp-space-sm);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-surface);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body);
+  color: var(--vp-color-ink);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--vp-color-primary);
+  box-shadow: var(--vp-focus-ring);
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-sm);
+  text-align: center;
+  color: var(--vp-color-ink-subtle);
+}
+
+.scanArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.camera,
+.manual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.viewport {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--vp-radius-md);
+  overflow: hidden;
+  background-color: var(--vp-color-ink);
+}
+
+.video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/*
+  Moldura de mira. Ajuda a portaria a enquadrar o QR sem precisar centralizar
+  no olho — e reduz a leitura de código errado quando há dois ingressos juntos.
+*/
+.reticle {
+  position: absolute;
+  inset: 20%;
+  border: 2px solid var(--vp-color-surface);
+  border-radius: var(--vp-radius-md);
+  box-shadow: var(--vp-shadow-lg);
+}
+
+.viewportOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-xs);
+  padding: var(--vp-space-lg);
+  text-align: center;
+  background-color: var(--vp-color-overlay-strong);
+  color: var(--vp-color-ink-inverse);
+}
+
+.manualForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-sm);
+}
+
+.footer {
+  text-align: center;
+}
+
+@media (min-width: 480px) {
+  .manualForm {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}

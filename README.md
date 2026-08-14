@@ -2,10 +2,9 @@
 
 Front-end da plataforma de eventos e ingressos ViaPass (Desafio Elite Dev).
 
-> **Estado atual:** fundação e design system prontos e testados.
-> **As telas do produto ainda não foram implementadas** — por decisão de
-> sequenciamento, ver [`docs/PROGRESSO.md`](docs/PROGRESSO.md).
-> `npm run dev` abre a vitrine do design system, não a aplicação.
+> **Estado atual:** fluxo do cliente completo — navegar, ver evento, escolher
+> assento, pagar (simulado) e consultar pedidos.
+> Ver [`docs/PROGRESSO.md`](docs/PROGRESSO.md) para as decisões.
 
 ---
 
@@ -13,12 +12,82 @@ Front-end da plataforma de eventos e ingressos ViaPass (Desafio Elite Dev).
 
 Requisitos: Node 20+ (desenvolvido com 22.14) e npm 10+.
 
+**O back-end precisa estar no ar**, senão a aplicação sobe sem dados:
+
+```bash
+cd ../viapass-backend && docker compose up -d && docker compose exec api npm run seed
+```
+
+Depois:
+
 ```bash
 npm install
 npm run dev
 ```
 
 Abre em `http://localhost:5173`.
+
+---
+
+## Usuários padrão — um por visão
+
+A aplicação tem três visões, e o seed do back-end (`npm run seed`) já cria um
+usuário pronto para cada uma. Todos entram pela **mesma** tela de login; o que
+muda é o menu do perfil e as rotas liberadas.
+
+| Visão | E-mail | Senha | O que abre |
+| --- | --- | --- | --- |
+| **Cliente** | `cliente1@viapass.com` | `Client1@2026!` | Comprar ingressos, Meus ingressos (com QR), Eventos favoritados, Histórico de compras |
+| **Organizador** | `organizador@viapass.com` | `Org@2026!` | Meus eventos — criar, editar, ver ocupação |
+| **Portaria** | `portaria@viapass.com` | `Gate@2026!` | Validar ingressos por câmera ou digitação |
+
+Há ainda um segundo cliente, `cliente2@viapass.com` / `Client2@2026!`, útil para
+ver dois compradores disputando os mesmos assentos.
+
+> As senhas ficam em texto claro aqui de propósito: são dados de demonstração de
+> um ambiente local, recriados a cada `npm run seed`. Nenhuma delas existe fora
+> da sua máquina.
+
+### Criando outros usuários
+
+O cadastro (`/cadastro`) pede a visão no próprio formulário — **quero comprar
+ingressos**, **quero criar eventos** ou **trabalho na portaria** — e leva direto
+para a tela inicial daquele papel. É o caminho mais rápido para testar um
+organizador ou uma portaria do zero, sem mexer no banco.
+
+### Testando a portaria
+
+O QR é lido pela API `BarcodeDetector` do navegador — funciona em Chrome, Edge
+e Android. Em Safari ou Firefox, a tela oferece a **digitação manual**, que
+valida do mesmo jeito.
+
+Para pegar um código válido: entre como cliente, vá em **Meus ingressos** e use
+o código exibido abaixo do QR. Depois entre como portaria, escolha o evento e
+digite o código. Uma segunda tentativa com o mesmo código devolve
+**"Já utilizado"**.
+
+### Percorrendo o fluxo
+
+1. Na home, clique em **Gala na Ópera** (é o evento com mapa de assentos).
+2. **Comprar ingressos** → o login é exigido a partir daqui.
+3. Escolha até 8 assentos no mapa e clique em **Prosseguir para pagamento**.
+   Os lugares ficam reservados neste momento.
+4. Percorra as três etapas do checkout.
+5. Em **Pagamento**, o gateway é simulado:
+
+| Número do cartão | Resultado |
+| --- | --- |
+| `4111 1111 1111 1111` (ou qualquer final ≠ `0000`) | **Aprovado** |
+| `4111 1111 1111 0000` (qualquer final `0000`) | **Recusado** |
+
+Pix e boleto sempre aprovam. **Nenhuma cobrança real acontece e nenhum dado de
+cartão é armazenado** — o número existe só no estado do componente.
+
+6. Após pagar, você cai em **Meus pedidos**, também acessível pelo menu do
+   perfil no topo.
+
+> Pagamento recusado devolve os ingressos ao estoque: dá para tentar de novo
+> com outro cartão, inclusive nos mesmos assentos.
 
 ### Scripts
 

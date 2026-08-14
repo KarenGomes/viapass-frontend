@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { HTMLAttributes } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../utils'
+import { Icon } from '../Icon'
 import styles from './Modal.module.css'
 
 export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
@@ -59,6 +60,14 @@ export function Modal({
         tabIndex={-1}
         {...rest}
       >
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={onClose}
+          aria-label="Fechar modal"
+        >
+          <Icon name="close" size="sm" />
+        </button>
         {title && <h2 className={styles.title}>{title}</h2>}
         {children}
       </div>

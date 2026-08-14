@@ -1,142 +1,257 @@
-.bannerContainer {
+.banner {
+  position: relative;
   width: 100%;
-  padding: var(--vp-space-md);
+  padding-block: var(--vp-space-lg);
+  background-color: var(--vp-color-surface-muted);
+  overflow: hidden;
   box-sizing: border-box;
 }
 
-.innerContainer {
+/*
+  Palco do carrossel. Os três cards são irmãos posicionados em absoluto sobre
+  ele; a profundidade vem de escala, sombra e ordem de empilhamento — não de
+  transparência, e não de 3D (não há `translateZ`, então `perspective` aqui
+  seria declaração morta).
+*/
+.stage {
   position: relative;
-  width: 100%;
-  min-height: 25rem;
-  border-radius: var(--vp-radius-md);
-  overflow: hidden;
-  background-color: var(--vp-color-surface-sunken);
+  /* Mobile primeiro: um card só, mais baixo. O tamanho cheio entra no 768px. */
+  block-size: 18rem;
+  max-width: var(--vp-layout-max-width);
+  margin-inline: auto;
 }
 
 .slide {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
+  inset-block: 0;
+  left: 50%;
+  inline-size: calc(100% - var(--vp-space-xl));
+  border-radius: var(--vp-radius-md);
+  overflow: hidden;
+  background-color: var(--vp-color-primary);
+  transition:
+    transform var(--vp-duration-slow) var(--vp-ease-emphasized),
+    filter var(--vp-duration-slow) var(--vp-ease-emphasized),
+    box-shadow var(--vp-duration-slow) var(--vp-ease-emphasized);
+  will-change: transform;
+}
+
+/*
+  Item central: tamanho cheio, sombra profunda e acima dos vizinhos.
+  A ordem de empilhamento é o que garante que ele apareça inteiro.
+*/
+.slide[data-position='0'] {
+  transform: translateX(-50%) scale(1);
+  z-index: var(--vp-z-dropdown);
+  box-shadow: var(--vp-shadow-xl);
+}
+
+/*
+  Vizinhos: menores, deslocados para os lados e **sem opacidade** — o
+  escurecimento vem de `brightness`, que preserva a imagem nítida. A
+  transparência anterior fazia as laterais parecerem quebradas ou ainda
+  carregando.
+
+  Aqui, porém, eles começam ocultos: em tela estreita não há espaço para três
+  cards, e espremê-los deixaria os três ilegíveis. Os vizinhos entram em cena
+  no `@media` de 768px, no fim do arquivo.
+*/
+.slide[data-position='-1'],
+.slide[data-position='1'] {
+  z-index: var(--vp-z-base);
+  box-shadow: var(--vp-shadow-lg);
+  filter: brightness(0.72);
   opacity: 0;
-  transition: opacity var(--vp-duration-slow) ease-in-out;
+  pointer-events: none;
+}
+
+/* Fora da janela de três: não desenhado. */
+.slide[data-position='hidden'] {
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
   z-index: var(--vp-z-base);
 }
 
-.slide.active {
-  opacity: 1;
-  z-index: 1;
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  background-size: cover;
+  background-position: center;
 }
 
-.overlay {
+.scrim {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, var(--vp-color-overlay-strong) 0%, var(--vp-color-overlay) 50%, transparent 100%);
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: var(--vp-space-2xl);
-  box-sizing: border-box;
+  align-items: flex-end;
+  padding: var(--vp-space-lg);
+  background: linear-gradient(
+    to top,
+    var(--vp-color-overlay-strong) 0%,
+    var(--vp-color-overlay) 55%,
+    transparent 100%
+  );
 }
 
 .content {
-  max-width: 37.5rem;
-  color: var(--vp-color-primary-contrast);
-}
-
-.badge {
-  background-color: var(--vp-color-primary);
-  color: var(--vp-color-primary-contrast);
-  margin-bottom: var(--vp-space-md);
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--vp-space-xs);
+  max-width: 34rem;
 }
 
 .title {
+  margin: 0;
   font-family: var(--vp-font-display);
-  font-size: 2.5rem;
-  margin: 0 0 var(--vp-space-xs) 0;
-  line-height: 1.2;
-  color: var(--vp-color-primary-contrast);
+  font-size: var(--vp-font-size-title);
+  line-height: var(--vp-line-height-title);
+  font-weight: var(--vp-font-weight-bold);
+  color: var(--vp-color-ink-inverse);
+  text-wrap: balance;
 }
 
 .description {
-  margin: 0 0 var(--vp-space-md) 0;
-  font-family: var(--vp-font-body);
-  color: var(--vp-color-primary-contrast);
+  /* Duas linhas no máximo: a descrição completa está na página do evento. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .date {
-  font-family: var(--vp-font-body);
-  font-weight: bold;
-  margin-bottom: var(--vp-space-lg);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--vp-space-xs);
-  color: var(--vp-color-primary-contrast);
+  gap: var(--vp-space-2xs);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink-inverse);
 }
 
-.buyButton {
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--vp-control-height-md);
+  margin-top: var(--vp-space-2xs);
+  padding-inline: var(--vp-space-lg);
+  border-radius: var(--vp-radius-sm);
   background-color: var(--vp-color-primary);
   color: var(--vp-color-primary-contrast);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  box-shadow: var(--vp-shadow-primary);
 }
 
-.navButton {
+.cta:hover {
+  background-color: var(--vp-color-primary-hover);
+}
+
+.cta:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+.nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: var(--vp-control-height-lg);
-  height: var(--vp-control-height-lg);
+  inline-size: var(--vp-control-height-md);
+  block-size: var(--vp-control-height-md);
+  border: none;
   border-radius: var(--vp-radius-pill);
   background-color: var(--vp-color-overlay-glass);
-  border: none;
+  color: var(--vp-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--vp-color-primary-contrast);
   cursor: pointer;
-  z-index: 2;
-  transition: background-color var(--vp-duration-normal);
+  z-index: var(--vp-z-sticky);
+  box-shadow: var(--vp-shadow-lg);
 }
 
-.navButton:hover {
+.nav:hover {
   background-color: var(--vp-color-surface);
 }
 
-.prevButton {
-  left: var(--vp-space-lg);
+.nav:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
 }
 
-.nextButton {
-  right: var(--vp-space-lg);
+.prev {
+  left: var(--vp-space-md);
+}
+
+.next {
+  right: var(--vp-space-md);
+}
+
+.chevronPrev {
+  transform: rotate(90deg);
+}
+
+.chevronNext {
+  transform: rotate(-90deg);
 }
 
 .dots {
-  position: absolute;
-  bottom: var(--vp-space-lg);
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
-  gap: var(--vp-space-sm);
-  z-index: 2;
+  justify-content: center;
+  gap: var(--vp-space-xs);
+  padding-top: var(--vp-space-md);
 }
 
 .dot {
-  width: 0.625rem;
-  height: 0.625rem;
+  inline-size: var(--vp-space-xs);
+  block-size: var(--vp-space-xs);
+  padding: 0;
+  border: none;
   border-radius: var(--vp-radius-pill);
   background-color: var(--vp-color-border-strong);
-  border: none;
-  padding: 0;
   cursor: pointer;
-  transition: background-color var(--vp-duration-normal);
+  transition: background-color var(--vp-duration-fast) var(--vp-ease-standard);
 }
 
-.activeDot {
-  background-color: var(--vp-color-primary-contrast);
+.dot[data-active] {
+  background-color: var(--vp-color-primary);
+  inline-size: var(--vp-space-md);
+}
+
+.dot:focus-visible {
+  outline: none;
+  box-shadow: var(--vp-focus-ring);
+}
+
+/* A partir do tablet cabem os três cards, e o central cresce. */
+@media (min-width: 768px) {
+  .stage {
+    block-size: 22rem;
+  }
+
+  .slide {
+    inline-size: min(90%, 44rem);
+  }
+
+  .slide[data-position='-1'],
+  .slide[data-position='1'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide[data-position='-1'] {
+    transform: translateX(-96%) scale(0.82);
+  }
+
+  .slide[data-position='1'] {
+    transform: translateX(-4%) scale(0.82);
+  }
+
+  .title {
+    font-size: var(--vp-font-size-display-sm);
+    line-height: var(--vp-line-height-display-sm);
+  }
 }

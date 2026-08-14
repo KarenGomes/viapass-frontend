@@ -2,11 +2,20 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { httpClient } from '../api/httpClient';
 
+/**
+ * Papéis do sistema, espelhando `user_role_enum` do back-end.
+ *
+ * `organizer` e `gate` são aceitos no cadastro público para facilitar a
+ * avaliação do desafio. Em produção, criar esses perfis seria ação
+ * administrativa — está registrado em docs/NEXT-STEPS.md.
+ */
+export type UserRole = 'client' | 'organizer' | 'gate';
+
 export interface User {
   id: string;
   name: string;
   email: string;
-  role: string;
+  role: UserRole;
 }
 
 export interface AuthState {
@@ -18,7 +27,7 @@ export interface AuthState {
 
 export interface AuthContextType extends AuthState {
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string, role?: UserRole) => Promise<void>;
   logout: () => Promise<void>;
   openLoginModal: () => void;
   closeLoginModal: () => void;
@@ -77,8 +86,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState(prev => ({ ...prev, user: data.user, isAuthenticated: true, isLoginModalOpen: false }));
   };
 
-  const register = async (name: string, email: string, password: string) => {
-    const data = await httpClient.post<AuthResponse>('/api/auth/register', { name, email, password });
+  const register = async (
+    name: string,
+    email: string,
+    password: string,
+    role: UserRole = 'client',
+  ) => {
+    const data = await httpClient.post<AuthResponse>('/api/auth/register', {
+      name,
+      email,
+      password,
+      role,
+    });
     localStorage.setItem('viapass_access_token', data.accessToken);
     localStorage.setItem('viapass_refresh_token', data.refreshToken);
     setState(prev => ({ ...prev, user: data.user, isAuthenticated: true, isLoginModalOpen: false }));
@@ -92,7 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       localStorage.removeItem('viapass_access_token');
       localStorage.removeItem('viapass_refresh_token');
-      setState(prev => ({ ...prev, user: null, isAuthenticated: false }));
+      window.location.href = '/';
     }
   };
 

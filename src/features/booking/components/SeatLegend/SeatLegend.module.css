@@ -1,0 +1,44 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--vp-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-2xs);
+}
+
+.swatch {
+  inline-size: var(--vp-space-sm);
+  block-size: var(--vp-space-sm);
+  border-radius: var(--vp-radius-sm);
+  border: 1px solid transparent;
+}
+
+/* Mesmos tokens dos assentos — a legenda nunca diverge do mapa. */
+.swatch[data-state='available'] {
+  background-color: var(--vp-seat-available-bg);
+  border-color: var(--vp-seat-available-border);
+}
+
+.swatch[data-state='selected'] {
+  background-color: var(--vp-seat-selected-bg);
+  border-color: var(--vp-seat-selected-border);
+}
+
+.swatch[data-state='occupied'] {
+  background-color: var(--vp-seat-occupied-bg);
+  border-color: var(--vp-seat-occupied-border);
+}
+
+.swatch[data-state='vip'] {
+  background-color: var(--vp-seat-vip-bg);
+  border-color: var(--vp-seat-vip-border);
+  border-width: 2px;
+}

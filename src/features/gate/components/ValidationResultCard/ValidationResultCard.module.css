@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+  border-width: 2px;
+}
+
+/*
+  Cor de fundo inteira: o veredito tem que ser lido de relance, a um braço de
+  distância, num corredor com fila.
+*/
+.card[data-tone='success'] {
+  border-color: var(--vp-color-success);
+  background-color: var(--vp-color-success-soft);
+  color: var(--vp-color-success);
+}
+
+.card[data-tone='warning'] {
+  border-color: var(--vp-color-warning);
+  background-color: var(--vp-color-warning-soft);
+  color: var(--vp-color-warning);
+}
+
+.card[data-tone='danger'] {
+  border-color: var(--vp-color-danger);
+  background-color: var(--vp-color-danger-soft);
+  color: var(--vp-color-danger);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-md);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--vp-control-height-lg);
+  block-size: var(--vp-control-height-lg);
+  border-radius: var(--vp-radius-pill);
+  background-color: var(--vp-color-surface);
+  flex-shrink: 0;
+}
+
+.title {
+  display: block;
+  font-size: var(--vp-font-size-display-sm);
+  line-height: var(--vp-line-height-display-sm);
+  color: inherit;
+}
+
+.message {
+  color: inherit;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+  margin: 0;
+  padding: var(--vp-space-md);
+  background-color: var(--vp-color-surface);
+  border-radius: var(--vp-radius-md);
+}
+
+.detail {
+  display: flex;
+  gap: var(--vp-space-xs);
+  flex-wrap: wrap;
+}
+
+.detail dt {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  color: var(--vp-color-ink-subtle);
+  min-inline-size: var(--vp-space-4xl);
+}
+
+.detail dd {
+  margin: 0;
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink);
+}

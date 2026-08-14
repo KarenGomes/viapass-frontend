@@ -1,104 +1,158 @@
-import { useState, useEffect } from 'react';
-import type { EventSummary } from '../../types';
-import { Badge, Button, Text } from '@ds';
-import styles from './HeroBanner.module.css';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { EventSummary } from '@/shared/api'
+import { formatEventDate } from '@/shared/format'
+import { Badge, Icon, Text } from '@ds'
+import styles from './HeroBanner.module.css'
 
 interface HeroBannerProps {
-  events: EventSummary[];
+  events: EventSummary[]
 }
 
-const formatDate = (dateStr?: string, timeStr?: string | null) => {
-  if (!dateStr) return '';
-  const parts = dateStr.split('-');
-  const month = parts[1] || '1';
-  const day = parts[2] || '1';
-  const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-  const monthName = months[parseInt(month, 10) - 1];
-  let res = `${parseInt(day, 10)} de ${monthName}`;
-  if (timeStr) {
-    res += `, ${timeStr.slice(0, 5)}`;
-  }
-  return res;
-};
+const ROTATION_MS = 6000
 
+/**
+ * Carrossel do topo, em três posições.
+ *
+ * O item central fica maior e nítido; os vizinhos aparecem atrás, recuados e
+ * cortados pelas bordas. **Sem opacidade** — a versão anterior esmaecia as
+ * laterais, o que dava a impressão de imagem quebrada ou ainda carregando. A
+ * hierarquia vem de escala, sombra e recorte, não de transparência.
+ *
+ * Só o item central recebe o texto e o link: um card recuado e parcialmente
+ * fora da tela não comporta leitura, e um alvo de clique cortado pela borda é
+ * um alvo que erra.
+ */
 export const HeroBanner = ({ events }: HeroBannerProps) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    if (events.length === 0 || isPaused) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % events.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [events.length, isPaused]);
+    if (events.length <= 1 || isPaused) return
 
-  if (events.length === 0) return null;
+    const timer = window.setInterval(() => {
+      setCurrentIndex((previous) => (previous + 1) % events.length)
+    }, ROTATION_MS)
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + events.length) % events.length);
-  };
+    return () => window.clearInterval(timer)
+  }, [events.length, isPaused])
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % events.length);
-  };
+  if (events.length === 0) return null
+
+  const go = (delta: number) =>
+    setCurrentIndex((previous) => (previous + delta + events.length) % events.length)
+
+  /** Posição relativa ao item ativo: -1 atrás à esquerda, 0 centro, 1 à direita. */
+  const positionOf = (index: number): number => {
+    const half = Math.floor(events.length / 2)
+    let offset = index - currentIndex
+
+    // Normaliza para o caminho mais curto, para o item não atravessar a tela.
+    if (offset > half) offset -= events.length
+    if (offset < -half) offset += events.length
+
+    return offset
+  }
 
   return (
-    <div 
-      className={styles.bannerContainer}
+    <section
+      className={styles.banner}
+      aria-roledescription="carrossel"
+      aria-label="Eventos em destaque"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className={styles.innerContainer}>
-        {events.map((event, index) => (
-          <div 
-            key={event.id}
-            className={`${styles.slide} ${index === currentIndex ? styles.active : ''}`}
-            style={{ 
-              backgroundImage: event.imageUrl ? `url(${event.imageUrl})` : 'linear-gradient(to right, var(--vp-color-primary), var(--vp-color-ink))' 
-            }}
-          >
-            <div className={styles.overlay}>
-              <div className={styles.content}>
-                <Badge className={styles.badge}>DESTAQUE EXCLUSIVO</Badge>
-                <h1 className={styles.title}>{event.name}</h1>
-                {event.description && (
-                  <Text className={styles.description} tone="inverse">
-                    {event.description.length > 100 ? `${event.description.slice(0, 100)}...` : event.description}
-                  </Text>
-                )}
-                <div className={styles.date}>
-                  {formatDate(event.eventDate, event.eventTime)}
+      <div className={styles.stage}>
+        {events.map((event, index) => {
+          const position = positionOf(index)
+          const isActive = position === 0
+          // Além dos vizinhos imediatos, o item não é desenhado.
+          const isVisible = Math.abs(position) <= 1
+
+          return (
+            <article
+              key={event.id}
+              className={styles.slide}
+              data-position={isVisible ? position : 'hidden'}
+              aria-hidden={!isActive}
+              // Item recuado sai da ordem de tabulação: não é alcançável nem
+              // legível, então não deve receber foco.
+              inert={!isActive}
+            >
+              <div
+                className={styles.image}
+                style={
+                  event.imageUrl ? { backgroundImage: `url(${event.imageUrl})` } : undefined
+                }
+                role="presentation"
+              />
+
+              {isActive && (
+                <div className={styles.scrim}>
+                  <div className={styles.content}>
+                    <Badge tone="primary">Destaque exclusivo</Badge>
+
+                    <h2 className={styles.title}>{event.name}</h2>
+
+                    {event.description && (
+                      <Text tone="inverse" variant="bodySm" className={styles.description}>
+                        {event.description}
+                      </Text>
+                    )}
+
+                    <span className={styles.date}>
+                      <Icon name="calendar" size="sm" />
+                      {formatEventDate(event.eventDate)}
+                      {event.eventTime ? `, ${event.eventTime.slice(0, 5)}` : ''}
+                    </span>
+
+                    <Link to={`/eventos/${event.id}`} className={styles.cta}>
+                      Comprar ingressos
+                    </Link>
+                  </div>
                 </div>
-                <Button variant="primary" className={styles.buyButton}>
-                  Comprar Ingressos
-                </Button>
-              </div>
-            </div>
-          </div>
-        ))}
-        
-        {events.length > 1 && (
-          <>
-            <button className={`${styles.navButton} ${styles.prevButton}`} onClick={handlePrev} aria-label="Previous">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button className={`${styles.navButton} ${styles.nextButton}`} onClick={handleNext} aria-label="Next">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-            <div className={styles.dots}>
-              {events.map((_, index) => (
-                <button 
-                  key={index} 
-                  className={`${styles.dot} ${index === currentIndex ? styles.activeDot : ''}`}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </>
-        )}
+              )}
+            </article>
+          )
+        })}
       </div>
-    </div>
-  );
-};
+
+      {events.length > 1 && (
+        <>
+          <button
+            type="button"
+            className={`${styles.nav} ${styles.prev}`}
+            onClick={() => go(-1)}
+            aria-label="Evento anterior"
+          >
+            <Icon name="chevronDown" size="sm" className={styles.chevronPrev} />
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.nav} ${styles.next}`}
+            onClick={() => go(1)}
+            aria-label="Próximo evento"
+          >
+            <Icon name="chevronDown" size="sm" className={styles.chevronNext} />
+          </button>
+
+          <div className={styles.dots} role="tablist" aria-label="Escolher destaque">
+            {events.map((event, index) => (
+              <button
+                key={event.id}
+                type="button"
+                role="tab"
+                className={styles.dot}
+                data-active={index === currentIndex || undefined}
+                aria-selected={index === currentIndex}
+                aria-label={event.name}
+                onClick={() => setCurrentIndex(index)}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )
+}

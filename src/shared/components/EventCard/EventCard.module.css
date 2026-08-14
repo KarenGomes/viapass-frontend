@@ -23,6 +23,23 @@
   padding: var(--vp-space-md);
 }
 
+/*
+  Densidade compacta (favoritos): capa quadrada e sem descrição.
+
+  Em quatro colunas a coluna fica estreita, e duas linhas de texto corrido só
+  alongam o card sem serem lidas — quem chega nos favoritos já sabe o que
+  salvou e procura pela capa. `aspect-ratio` no lugar de altura fixa mantém o
+  quadrado em qualquer largura de coluna.
+*/
+.card[data-density='compact'] .imageArea {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.card[data-density='compact'] .description {
+  display: none;
+}
+
 .imageHeader {
   display: flex;
   justify-content: space-between;

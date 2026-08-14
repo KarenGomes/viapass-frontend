@@ -1,0 +1,85 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-md);
+  padding: var(--vp-space-md);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-color-surface);
+}
+
+.card[data-used] {
+  background-color: var(--vp-color-surface-sunken);
+}
+
+.qrArea {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qr {
+  inline-size: 10rem;
+  block-size: 10rem;
+  border-radius: var(--vp-radius-sm);
+}
+
+/* Ingresso usado continua visível, mas inconfundível. */
+.card[data-used] .qr {
+  opacity: 0.35;
+}
+
+.usedStamp {
+  position: absolute;
+  padding: var(--vp-space-2xs) var(--vp-space-sm);
+  border: 2px solid var(--vp-color-danger);
+  border-radius: var(--vp-radius-sm);
+  color: var(--vp-color-danger);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  font-weight: var(--vp-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--vp-tracking-caps);
+  transform: rotate(-12deg);
+  background-color: var(--vp-color-surface);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-2xs);
+  text-align: center;
+}
+
+.codeRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Monospace ajuda a conferir o código caractere a caractere na digitação manual. */
+.code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--vp-tracking-wide);
+}
+
+@media (min-width: 480px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    text-align: start;
+  }
+
+  .info {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .codeRow {
+    align-items: flex-start;
+  }
+}

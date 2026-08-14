@@ -21,6 +21,30 @@
   outline: none;
   padding: var(--vp-space-lg);
   width: 100%;
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--vp-space-md);
+  right: var(--vp-space-md);
+  background: transparent;
+  border: none;
+  color: var(--vp-color-ink-muted);
+  cursor: pointer;
+  padding: var(--vp-space-xs);
+  border-radius: var(--vp-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--vp-duration-fast) ease, background-color var(--vp-duration-fast) ease;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+  color: var(--vp-color-ink);
+  background-color: var(--vp-color-surface-sunken);
+  outline: none;
 }
 
 .panel[data-size="sm"] { max-width: 25rem; }

@@ -2,6 +2,7 @@
   padding: var(--vp-space-xl) var(--vp-space-md);
   max-width: var(--vp-layout-max-width);
   margin: 0 auto;
+  width: 100%;
 }
 
 .header {
@@ -19,14 +20,40 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--vp-space-lg);
 }
 
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
+/*
+  Duas densidades para a mesma grade: a home dá espaço a cards altos com
+  descrição; os favoritos são uma vitrine de reconhecimento, onde cabem mais
+  cards e a capa faz o trabalho.
+*/
+@media (min-width: 768px) {
+  .grid[data-density='comfortable'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .grid[data-density='compact'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--vp-space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid[data-density='compact'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*
+  O esqueleto acompanha o card quadrado. A regra equivalente do card real mora
+  em `EventCard.module.css`: CSS Module não alcança a classe de outro
+  componente, então a densidade viaja por prop e cada um estiliza o que é seu.
+*/
+.grid[data-density='compact'] .skeletonImage {
+  aspect-ratio: 1 / 1;
+  height: auto;
 }
 
 .empty {

@@ -23,6 +23,7 @@
 }
 
 .logo {
+  text-decoration: none;
   font-family: var(--vp-font-display);
   font-weight: var(--vp-font-weight-bold);
   color: var(--vp-color-primary);
@@ -33,6 +34,20 @@
 .actions {
   display: flex;
   align-items: center;
+  gap: var(--vp-space-md);
+}
+
+.headerLink {
+  text-decoration: none;
+  font-family: var(--vp-font-body);
+  font-weight: var(--vp-font-weight-semibold);
+  font-size: var(--vp-font-size-body-sm);
+  color: var(--vp-color-ink-muted);
+  transition: color var(--vp-duration-fast) var(--vp-ease-standard);
+}
+
+.headerLink:hover {
+  color: var(--vp-color-primary);
 }
 
 .userButton {

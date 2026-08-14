@@ -62,3 +62,98 @@
 .link:hover {
   text-decoration: underline;
 }
+
+/* ── Seleção de perfil ─────────────────────────────────────────────────── */
+
+.roles {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.rolesLegend {
+  padding: 0 0 var(--vp-space-xs);
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-semibold);
+  color: var(--vp-color-ink);
+}
+
+.roleOptions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--vp-space-xs);
+}
+
+.role {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vp-space-sm);
+  padding: var(--vp-space-sm) var(--vp-space-md);
+  border: 1px solid var(--vp-color-border);
+  border-radius: var(--vp-radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--vp-duration-fast) var(--vp-ease-standard),
+    background-color var(--vp-duration-fast) var(--vp-ease-standard);
+}
+
+.role:hover {
+  border-color: var(--vp-color-primary);
+}
+
+.role[data-selected] {
+  border-color: var(--vp-color-primary);
+  background-color: var(--vp-color-primary-soft);
+}
+
+/* O rádio fica acessível mas invisível: o cartão inteiro é o alvo de clique. */
+.roleInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.role:focus-within {
+  box-shadow: var(--vp-focus-ring);
+}
+
+.roleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--vp-control-height-md);
+  block-size: var(--vp-control-height-md);
+  border-radius: var(--vp-radius-sm);
+  background-color: var(--vp-color-surface-sunken);
+  color: var(--vp-color-primary);
+  flex-shrink: 0;
+}
+
+.role[data-selected] .roleIcon {
+  background-color: var(--vp-color-primary);
+  color: var(--vp-color-primary-contrast);
+}
+
+.roleText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-2xs);
+  min-width: 0;
+}
+
+.roleLabel {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-body-sm);
+  line-height: var(--vp-line-height-body-sm);
+  font-weight: var(--vp-font-weight-bold);
+  color: var(--vp-color-ink);
+}
+
+.roleDescription {
+  font-family: var(--vp-font-body);
+  font-size: var(--vp-font-size-caption);
+  line-height: var(--vp-line-height-caption);
+  color: var(--vp-color-ink-muted);
+}

@@ -1,50 +1,58 @@
-import { useState, useEffect } from 'react';
-import type { EventSummary } from '../../types';
-import { Badge } from '@ds';
+import { Link } from 'react-router-dom';
+import type { EventSummary } from '@/shared/api';
+import { Badge, Icon } from '@ds';
+import { formatEventDateShort } from '@/shared/format';
+import { useFavorites } from '@/shared/favorites';
 import styles from './EventCard.module.css';
 
 interface EventCardProps {
   event: EventSummary;
+  /**
+   * Chamado no lugar do toggle quando o card está numa lista de favoritos —
+   * lá, descurtir remove o item da tela e precisa de confirmação.
+   */
+  onUnfavorite?: (event: EventSummary) => void;
+  /**
+   * Acompanha a densidade da grade. `compact` deixa a capa quadrada e corta a
+   * descrição: numa vitrine de quatro colunas a coluna é estreita demais para
+   * texto corrido, e é a capa que faz o reconhecimento.
+   */
+  density?: 'comfortable' | 'compact';
 }
 
-const formatDate = (dateStr?: string, timeStr?: string | null) => {
-  if (!dateStr) return '';
-  const parts = dateStr.split('-');
-  const month = parts[1] || '1';
-  const day = parts[2] || '1';
-  const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-  const monthName = months[parseInt(month, 10) - 1];
-  let res = `${parseInt(day, 10)} de ${monthName}`;
-  if (timeStr) {
-    res += ` • ${timeStr.slice(0, 5)}`;
-  }
-  return res;
-};
-
-export const EventCard = ({ event }: EventCardProps) => {
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  useEffect(() => {
-    const favs = JSON.parse(localStorage.getItem('viapass-favorites') || '{}');
-    if (favs[event.id]) setIsFavorite(true);
-  }, [event.id]);
+export const EventCard = ({ event, onUnfavorite, density = 'comfortable' }: EventCardProps) => {
+  /**
+   * O estado do coração vem do store compartilhado, não de `useState` local.
+   * Com estado por componente, descurtir na tela de favoritos deixaria o card
+   * da home com o coração ainda preenchido até um recarregamento.
+   */
+  const { isFavorite, toggle } = useFavorites();
+  const favorite = isFavorite(event.id);
 
   const toggleFavorite = (e: React.MouseEvent) => {
+    // O card inteiro é um link; sem isto, curtir navegaria para o evento.
     e.preventDefault();
     e.stopPropagation();
-    const favs = JSON.parse(localStorage.getItem('viapass-favorites') || '{}');
-    if (isFavorite) {
-      delete favs[event.id];
-    } else {
-      favs[event.id] = true;
+
+    if (favorite && onUnfavorite) {
+      onUnfavorite(event);
+      return;
     }
-    localStorage.setItem('viapass-favorites', JSON.stringify(favs));
-    setIsFavorite(!isFavorite);
+
+    toggle(event.id);
   };
 
   return (
-    <div className={styles.card}>
-      <div 
+    // O card inteiro é o link para o detalhe. Com `Link`, a navegação continua
+    // sendo do router (sem recarregar a app) e o cache semeado pela listagem é
+    // aproveitado — a página de detalhe abre já com conteúdo.
+    <Link
+      to={`/eventos/${event.id}`}
+      className={styles.card}
+      data-density={density}
+      aria-label={event.name}
+    >
+      <div
         className={styles.imageArea}
         style={{ 
           backgroundImage: event.imageUrl ? `url(${event.imageUrl})` : 'linear-gradient(135deg, var(--vp-color-primary), var(--vp-color-primary-active))' 
@@ -57,13 +65,13 @@ export const EventCard = ({ event }: EventCardProps) => {
             <div />
           )}
           <button 
-            className={`${styles.heartBtn} ${isFavorite ? styles.favorite : ''}`} 
+            className={`${styles.heartBtn} ${favorite ? styles.favorite : ''}`} 
             onClick={toggleFavorite}
-            aria-label="Toggle favorite"
+            aria-label={favorite ? `Remover ${event.name} dos favoritos` : `Favoritar ${event.name}`}
+            aria-pressed={favorite}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
+            {/* Preenchido = favoritado. O traço vem do DS; só o `fill` varia. */}
+            <Icon name="heart" size="sm" fill={favorite ? 'currentColor' : 'none'} />
           </button>
         </div>
       </div>
@@ -79,21 +87,21 @@ export const EventCard = ({ event }: EventCardProps) => {
         <div className={styles.footer}>
           <div className={styles.details}>
             <div className={styles.detailRow}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <span>{formatDate(event.eventDate, event.eventTime)}</span>
+              <Icon name="calendar" size="sm" />
+              <span>{formatEventDateShort(event.eventDate, event.eventTime)}</span>
             </div>
             {event.venue && (
               <div className={styles.detailRow}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <Icon name="pin" size="sm" />
                 <span>{event.venue.name} • {event.venue.city}</span>
               </div>
             )}
           </div>
           <div className={styles.arrow}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <Icon name="arrowRight" size="sm" />
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };

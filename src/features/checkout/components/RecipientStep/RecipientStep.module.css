@@ -1,0 +1,16 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-md);
+}
+
+.note {
+  padding: var(--vp-space-sm);
+  background-color: var(--vp-color-surface-sunken);
+  border-radius: var(--vp-radius-sm);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

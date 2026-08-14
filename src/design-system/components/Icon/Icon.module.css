@@ -1,0 +1,21 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  /* Alinha o ícone com a linha de base do texto ao lado. */
+  vertical-align: middle;
+}
+
+.icon[data-size='sm'] {
+  inline-size: var(--vp-space-md);
+  block-size: var(--vp-space-md);
+}
+
+.icon[data-size='md'] {
+  inline-size: var(--vp-space-lg);
+  block-size: var(--vp-space-lg);
+}
+
+.icon[data-size='lg'] {
+  inline-size: var(--vp-space-xl);
+  block-size: var(--vp-space-xl);
+}

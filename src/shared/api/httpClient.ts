@@ -1,4 +1,13 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+/**
+ * Endereço da API, sem barra no fim.
+ *
+ * As rotas já começam com `/api/...`, então uma barra final produziria
+ * `https://host//api/events` — e o Express devolve 404 para o caminho com
+ * barra dupla. Como o valor vem de painel de hospedagem, colado à mão, a
+ * barra sobra com frequência e derrubaria a aplicação inteira. Normalizar
+ * aqui é mais barato que descobrir isso em produção.
+ */
+const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/+$/, '');
 
 export interface ApiError {
   msg: string;

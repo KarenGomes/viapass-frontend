@@ -7,6 +7,21 @@ Concluído nesta sessão: `- [x]` · Pendente: `- [ ]`
 
 ---
 
+## Concluído — 2026-08-14 (publicação na Vercel)
+
+- [x] `VITE_API_URL` tolera barra final (antes, 404 em toda requisição)
+- [x] `vercel.json` com rewrite para roteamento do lado do cliente
+- [x] `.env.example` do front-end
+- [x] Seção "Publicar" no README, com o aviso de CORS
+
+### Surgiu
+
+- [ ] Depois do deploy na Vercel, ajustar `CORS_ORIGINS` e `APP_BASE_URL` no
+      back-end para a URL gerada. Enquanto não for feito, o site sobe e
+      nenhuma requisição passa.
+
+---
+
 ## Concluído — 2026-08-14 (READMEs e descrição vazia)
 
 - [x] README do front-end e do back-end com seção "O que está pronto"

@@ -51,6 +51,30 @@ Abre em `http://localhost:5173`.
 
 ---
 
+## Publicar (Vercel)
+
+**Uma variável de ambiente**, definida em Settings → Environment Variables:
+
+```
+VITE_API_URL = https://viapass-backend.onrender.com
+```
+
+Dois pontos que custam caro se passarem despercebidos:
+
+**Vite lê `VITE_*` no build, não em execução.** Mudar o valor não afeta o site
+já publicado — é preciso um novo deploy. Defina antes do primeiro build.
+
+**O back-end precisa liberar a URL da Vercel.** Depois do primeiro deploy,
+volte no serviço do back-end e ajuste `CORS_ORIGINS` e `APP_BASE_URL` para o
+endereço que a Vercel gerou. Sem isso o site carrega e nenhuma requisição
+passa — o erro aparece só no console do navegador.
+
+O `vercel.json` na raiz já cuida do roteamento: sem ele, abrir
+`/eventos/algum-id` direto pela barra de endereço devolveria 404, porque o
+roteamento é do lado do cliente.
+
+---
+
 ## Usuários padrão — um por visão
 
 A aplicação tem três visões, e o seed do back-end (`npm run seed`) já cria um

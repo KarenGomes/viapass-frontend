@@ -24,6 +24,37 @@ acrescenta uma entrada aqui — a regra está em
 
 ---
 
+## 2026-08-14 — Preparo para publicação na Vercel
+
+### Feito
+
+- `VITE_API_URL` normalizada: barra final deixou de quebrar a aplicação.
+- `vercel.json` com rewrite para `index.html`.
+- `.env.example` documentando a única variável do front-end.
+- Seção **Publicar** no README.
+
+### Decisões
+
+**Barra final na URL da API não pode derrubar o site.** As rotas começam com
+`/api`, então `https://host/` produzia `https://host//api/events` — e o
+back-end responde 404 nesse caminho, verificado contra a API publicada. Como o
+valor é colado à mão em painel de hospedagem, a barra sobra com frequência: um
+caractere invisível derrubaria tudo. O valor passou a ser normalizado no
+módulo, em vez de depender de quem configura lembrar.
+
+**Rewrite para `index.html`.** O roteamento é do lado do cliente; sem a regra,
+abrir `/eventos/:id` direto pela barra de endereço devolve 404, porque não
+existe arquivo nesse caminho. Só a navegação interna funcionaria.
+
+### Verificação
+
+`npm run verify` — 328 testes (eram 318). Build de produção gerado com
+`VITE_API_URL` terminando em barra, confirmando que a normalização acontece em
+execução. Back-end publicado conferido: `/api/health` responde 200 com banco
+conectado e o catálogo devolve os 30 eventos.
+
+---
+
 ## 2026-08-14 — READMEs alinhados ao estado real e descrição vazia
 
 ### Feito

@@ -13,6 +13,12 @@ dist-ssr
 coverage
 *.local
 
+# Configuração de ambiente. `*.local` acima não cobre `.env` puro, e o
+# repositório é público — o exemplo versionado é o `.env.example`.
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

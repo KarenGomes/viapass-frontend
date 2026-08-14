@@ -81,7 +81,10 @@
 }
 
 .secure {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-2xs);
 }
 
 @media (min-width: 1024px) {

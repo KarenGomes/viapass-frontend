@@ -37,7 +37,7 @@ export function Pagination({ page, totalPages, onPageChange, label }: Pagination
         disabled={page === 1}
         aria-label="Página anterior"
       >
-        <Icon name="chevronDown" size="sm" className={styles.chevronPrev} />
+        <Icon name="chevronLeft" size="sm" />
       </button>
 
       {buildSlots(page, totalPages).map((slot, index) =>
@@ -66,7 +66,7 @@ export function Pagination({ page, totalPages, onPageChange, label }: Pagination
         disabled={page === totalPages}
         aria-label="Próxima página"
       >
-        <Icon name="chevronDown" size="sm" className={styles.chevronNext} />
+        <Icon name="chevronRight" size="sm" />
       </button>
     </nav>
   )

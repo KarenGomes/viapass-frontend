@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button, Divider, Icon, Input, Modal, Text } from '@ds'
-import type { EventDetail } from '@/shared/api'
+import { resolveAssetUrl, type EventDetail } from '@/shared/api'
 import type { EventFormPayload, SeatMapSectionInput } from '@/shared/api'
 import styles from './EventFormModal.module.css'
 
@@ -175,7 +175,9 @@ export function EventFormModal({
           )}
           {form.imageUrl && (
             <div className={styles.imagePreview}>
-              <img src={form.imageUrl} alt="Capa" />
+              {/* Só a exibição resolve o host: o que vai no payload continua
+                  sendo o caminho relativo que o back-end devolveu. */}
+              <img src={resolveAssetUrl(form.imageUrl)} alt="Capa" />
               <button 
                 type="button" 
                 className={styles.removeImage}

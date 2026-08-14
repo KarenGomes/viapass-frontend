@@ -109,7 +109,8 @@ export function ReservationSummary({
       </Button>
 
       <Text variant="caption" tone="subtle" className={styles.secure}>
-        🔒 Checkout seguro e criptografado
+        <Icon name="lock" size="sm" />
+        Checkout seguro e criptografado
       </Text>
     </Card>
   )

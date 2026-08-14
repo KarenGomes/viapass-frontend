@@ -190,14 +190,6 @@
   right: var(--vp-space-md);
 }
 
-.chevronPrev {
-  transform: rotate(90deg);
-}
-
-.chevronNext {
-  transform: rotate(-90deg);
-}
-
 .dots {
   display: flex;
   justify-content: center;
@@ -253,5 +245,32 @@
   .title {
     font-size: var(--vp-font-size-display-sm);
     line-height: var(--vp-line-height-display-sm);
+  }
+}
+
+/*
+  Telas de monitor: o `max-width` do `.stage` deixava uma faixa vazia dos dois
+  lados do banner em telas largas, já que o resto da home usa o mesmo limite
+  para o conteúdo textual, mas o carrossel é decorativo de borda a borda. Aqui
+  ele ocupa a largura total da viewport.
+
+  O tamanho do `.slide`, porém, continuava travado em `44rem` (herdado do
+  tablet) — sobrava vão vazio entre os cards vizinhos e a borda da tela em vez
+  de preenchê-la. `50%` do palco faz os vizinhos (deslocados a ±96%/∓4% da
+  própria largura, ver regra de 768px) encostarem quase na borda; o teto em
+  `rem` só entra em telas realmente enormes, para a imagem não esticar demais.
+*/
+@media (min-width: 1024px) {
+  .banner {
+    padding-block: var(--vp-space-xl);
+  }
+
+  .stage {
+    max-width: none;
+    block-size: 28rem;
+  }
+
+  .slide {
+    inline-size: min(50%, 64rem);
   }
 }

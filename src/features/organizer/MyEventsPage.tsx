@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Badge, Button, Card, Heading, Icon, Pagination, Skeleton, Text } from '@ds'
+import { Button, Card, Heading, Icon, Pagination, Skeleton, Text } from '@ds'
 import { useQuery } from '@/shared/query'
 import { formatCurrency, formatEventDateShort } from '@/shared/format'
 import {
@@ -9,6 +9,7 @@ import {
   fetchEventDetail,
   fetchMyEvents,
   publishEvent,
+  resolveAssetUrl,
   updateEvent,
   type EventDetail,
   type EventFormPayload,
@@ -21,15 +22,6 @@ import styles from './MyEventsPage.module.css'
 
 /** Quatro por página, como a home. */
 const PAGE_SIZE = 4
-
-const STATUS_LABEL: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' }> = {
-  draft: { label: 'Rascunho', tone: 'warning' },
-  published: { label: 'Publicado', tone: 'success' },
-  onsale: { label: 'À venda', tone: 'success' },
-  offsale: { label: 'Fora de venda', tone: 'neutral' },
-  canceled: { label: 'Cancelado', tone: 'danger' },
-  completed: { label: 'Encerrado', tone: 'neutral' },
-}
 
 /**
  * Painel do organizador.
@@ -155,15 +147,15 @@ export function MyEventsPage() {
         <>
           <ul className={styles.grid} role="list">
             {events.map((event) => {
-              const badge = STATUS_LABEL[event.status] ?? STATUS_LABEL.draft
-
               return (
                 <li key={event.id}>
                   <Card variant="elevated" padding="none" className={styles.card}>
                     <div
                       className={styles.cover}
                       style={
-                        event.imageUrl ? { backgroundImage: `url(${event.imageUrl})` } : undefined
+                        resolveAssetUrl(event.imageUrl)
+                          ? { backgroundImage: `url(${resolveAssetUrl(event.imageUrl)})` }
+                          : undefined
                       }
                       aria-hidden="true"
                     />
@@ -173,7 +165,6 @@ export function MyEventsPage() {
                         <Text as="span" variant="titleSm" weight="bold" tone="strong">
                           {event.name}
                         </Text>
-                        <Badge tone={badge?.tone ?? 'neutral'}>{badge?.label ?? 'Rascunho'}</Badge>
                       </div>
 
                       <span className={styles.fact}>

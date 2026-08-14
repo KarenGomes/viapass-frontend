@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button, Icon, Input, Text } from '@ds'
+import type { IconName } from '@ds'
 import { formatCurrency, maxInstallments } from '@/shared/format'
 import type { PaymentMethod } from '@/shared/api'
 import styles from './PaymentStep.module.css'
@@ -33,10 +34,10 @@ const EMPTY_CARD: CardForm = {
   complement: '',
 }
 
-const METHODS: Array<{ id: PaymentMethod; label: string; icon: string }> = [
-  { id: 'credit_card', label: 'Cartão de Crédito', icon: '💳' },
-  { id: 'pix', label: 'Pix', icon: '⚡' },
-  { id: 'boleto', label: 'Boleto', icon: '🧾' },
+const METHODS: Array<{ id: PaymentMethod; label: string; icon: IconName }> = [
+  { id: 'credit_card', label: 'Cartão de Crédito', icon: 'card' },
+  { id: 'pix', label: 'Pix', icon: 'zap' },
+  { id: 'boleto', label: 'Boleto', icon: 'receipt' },
 ]
 
 /**
@@ -94,9 +95,7 @@ export function PaymentStep({ total, isSubmitting, error, onPay }: PaymentStepPr
             data-selected={method === option.id || undefined}
             onClick={() => setMethod(option.id)}
           >
-            <span className={styles.methodIcon} aria-hidden="true">
-              {option.icon}
-            </span>
+            <Icon name={option.icon} className={styles.methodIcon} />
             <Text as="span" variant="bodySm" weight="semibold" tone="strong">
               {option.label}
             </Text>
@@ -225,8 +224,15 @@ export function PaymentStep({ total, isSubmitting, error, onPay }: PaymentStepPr
         </Text>
       )}
 
-      <Button type="submit" variant="primary" size="lg" fullWidth loading={isSubmitting}>
-        Finalizar compra 🔒
+      <Button
+        type="submit"
+        variant="primary"
+        size="lg"
+        fullWidth
+        loading={isSubmitting}
+        endIcon={<Icon name="lock" size="sm" />}
+      >
+        Finalizar compra
       </Button>
 
       <Text variant="caption" tone="subtle" className={styles.disclaimer}>

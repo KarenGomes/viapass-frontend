@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Badge, Button, Card, Divider, Heading, Icon, Skeleton, Text } from '@ds'
 import { useQuery } from '@/shared/query'
 import { formatCurrency, formatEventDateShort } from '@/shared/format'
-import { fetchMyOrders, orderKeys, type Order } from '@/shared/api'
+import { fetchMyOrders, orderKeys, resolveAssetUrl, type Order } from '@/shared/api'
 import styles from './PurchaseHistoryPage.module.css'
 
 type OrdersResponse = Awaited<ReturnType<typeof fetchMyOrders>>
@@ -94,7 +94,7 @@ export function PurchaseHistoryPage() {
                 <div className={styles.orderHeader}>
                   {order.event?.imageUrl && (
                     <img
-                      src={order.event.imageUrl}
+                      src={resolveAssetUrl(order.event.imageUrl)}
                       alt=""
                       className={styles.thumb}
                       loading="lazy"

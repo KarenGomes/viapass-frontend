@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { EventSummary } from '@/shared/api'
+import { resolveAssetUrl, type EventSummary } from '@/shared/api'
 import { formatEventDate } from '@/shared/format'
 import { Badge, Icon, Text } from '@ds'
 import styles from './HeroBanner.module.css'
@@ -82,7 +82,9 @@ export const HeroBanner = ({ events }: HeroBannerProps) => {
               <div
                 className={styles.image}
                 style={
-                  event.imageUrl ? { backgroundImage: `url(${event.imageUrl})` } : undefined
+                  resolveAssetUrl(event.imageUrl)
+                    ? { backgroundImage: `url(${resolveAssetUrl(event.imageUrl)})` }
+                    : undefined
                 }
                 role="presentation"
               />
@@ -125,7 +127,7 @@ export const HeroBanner = ({ events }: HeroBannerProps) => {
             onClick={() => go(-1)}
             aria-label="Evento anterior"
           >
-            <Icon name="chevronDown" size="sm" className={styles.chevronPrev} />
+            <Icon name="chevronLeft" size="sm" />
           </button>
 
           <button
@@ -134,7 +136,7 @@ export const HeroBanner = ({ events }: HeroBannerProps) => {
             onClick={() => go(1)}
             aria-label="Próximo evento"
           >
-            <Icon name="chevronDown" size="sm" className={styles.chevronNext} />
+            <Icon name="chevronRight" size="sm" />
           </button>
 
           <div className={styles.dots} role="tablist" aria-label="Escolher destaque">

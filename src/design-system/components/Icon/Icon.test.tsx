@@ -45,8 +45,14 @@ describe('Icon', () => {
     'alert',
     'close',
     'chevronDown',
+    'chevronLeft',
+    'chevronRight',
     'arrowRight',
     'check',
+    'shield',
+    'lock',
+    'zap',
+    'receipt',
   ] as const)('renderiza o glifo %s', (name) => {
     const { container } = render(<Icon name={name} />)
 

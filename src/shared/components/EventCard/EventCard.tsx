@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { EventSummary } from '@/shared/api';
+import { resolveAssetUrl, type EventSummary } from '@/shared/api';
 import { Badge, Icon } from '@ds';
 import { formatEventDateShort } from '@/shared/format';
 import { useFavorites } from '@/shared/favorites';
@@ -55,7 +55,9 @@ export const EventCard = ({ event, onUnfavorite, density = 'comfortable' }: Even
       <div
         className={styles.imageArea}
         style={{ 
-          backgroundImage: event.imageUrl ? `url(${event.imageUrl})` : 'linear-gradient(135deg, var(--vp-color-primary), var(--vp-color-primary-active))' 
+          backgroundImage: resolveAssetUrl(event.imageUrl)
+            ? `url(${resolveAssetUrl(event.imageUrl)})`
+            : 'linear-gradient(135deg, var(--vp-color-primary), var(--vp-color-primary-active))' 
         }}
       >
         <div className={styles.imageHeader}>

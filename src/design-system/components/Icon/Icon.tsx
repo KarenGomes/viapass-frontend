@@ -118,6 +118,13 @@ const PATHS = {
     </>
   ),
   chevronDown: <polyline points="6 9 12 15 18 9" />,
+  /**
+   * Os laterais são glifos próprios, e não `chevronDown` girado por CSS: a
+   * rotação dependia de uma classe que cada consumidor tinha de declarar, e
+   * onde ela faltava a seta apontava para baixo sem ninguém perceber.
+   */
+  chevronLeft: <polyline points="15 18 9 12 15 6" />,
+  chevronRight: <polyline points="9 18 15 12 9 6" />,
   arrowRight: (
     <>
       <line x1="5" y1="12" x2="19" y2="12" />
@@ -125,6 +132,24 @@ const PATHS = {
     </>
   ),
   check: <polyline points="20 6 9 17 4 12" />,
+  shield: (
+    <path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z" />
+  ),
+  lock: (
+    <>
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
+  zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
+  receipt: (
+    <>
+      <path d="M4 2h16v20l-3-2-3 2-3-2-3 2-3-2-1 1z" />
+      <line x1="8" y1="7" x2="16" y2="7" />
+      <line x1="8" y1="11" x2="16" y2="11" />
+      <line x1="8" y1="15" x2="12" y2="15" />
+    </>
+  ),
 } as const
 
 export type IconName = keyof typeof PATHS

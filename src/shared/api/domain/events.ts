@@ -247,13 +247,17 @@ export interface EventFormPayload {
   seatMapConfig?: { sections: SeatMapSectionInput[] }
 }
 
+/**
+ * Envia a capa do evento.
+ *
+ * Devolve o caminho relativo (`/uploads/…`) gravado pelo back-end; para
+ * exibir, passe por `resolveAssetUrl`. O `httpClient` reconhece `FormData` e
+ * deixa o `Content-Type` a cargo do fetch, que precisa incluir o boundary.
+ */
 export async function uploadEventImage(file: File): Promise<{ url: string }> {
   const formData = new FormData()
   formData.append('file', file)
 
-  // `httpClient.post` default content-type header won't work well with FormData directly if it forces JSON,
-  // mas o nosso httpClient pode lidar com FormData se o body for FormData?
-  // Vamos verificar isso logo, mas assumindo que ele lida:
   return httpClient.post<{ url: string }>('/api/upload/image', formData)
 }
 

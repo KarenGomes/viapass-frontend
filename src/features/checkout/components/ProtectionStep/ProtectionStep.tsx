@@ -1,4 +1,4 @@
-import { Button, Card, Text } from '@ds'
+import { Button, Card, Icon, Text } from '@ds'
 import { formatCurrency } from '@/shared/format'
 import styles from './ProtectionStep.module.css'
 
@@ -32,9 +32,7 @@ export function ProtectionStep({ unitPrice, value, onChange, onContinue }: Prote
       <Card variant="flat" padding="lg" className={styles.offer}>
         <div className={styles.offerHeader}>
           <div className={styles.offerTitle}>
-            <span className={styles.shield} aria-hidden="true">
-              🛡
-            </span>
+            <Icon name="shield" className={styles.shield} />
             <Text as="span" variant="titleSm" weight="bold" tone="strong">
               Ingresso Protegido
             </Text>

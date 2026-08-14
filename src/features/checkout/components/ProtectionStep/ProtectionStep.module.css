@@ -25,8 +25,8 @@
 }
 
 .shield {
-  font-size: var(--vp-font-size-title-sm);
-  line-height: 1;
+  color: var(--vp-color-primary);
+  flex-shrink: 0;
 }
 
 .offerPrice {

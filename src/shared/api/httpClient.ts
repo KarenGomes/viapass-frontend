@@ -5,6 +5,24 @@ export interface ApiError {
   status: number;
 }
 
+/**
+ * Resolve o endereço de uma imagem vinda da API.
+ *
+ * O back-end grava o upload como caminho relativo (`/uploads/arquivo.png`) em
+ * vez de URL absoluta, porque um host gravado no banco quebra assim que a API
+ * muda de domínio. Só que um caminho relativo no `src` de uma imagem resolve
+ * contra a origem do **front-end** (5173), não a da API (3001) — e a imagem
+ * chega quebrada. Aqui o caminho volta a apontar para a API.
+ *
+ * URLs absolutas (as do catálogo importado, por exemplo) passam intactas.
+ */
+export function resolveAssetUrl(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  if (/^(https?:|data:|blob:)/.test(url)) return url;
+
+  return `${BASE_URL}${url.startsWith('/') ? url : `/${url}`}`;
+}
+
 const getToken = () => localStorage.getItem('viapass_access_token');
 const getRefreshToken = () => localStorage.getItem('viapass_refresh_token');
 

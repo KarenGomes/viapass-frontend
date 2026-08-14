@@ -1,6 +1,6 @@
 import { Card, Divider, Heading, Icon, Text } from '@ds'
 import { formatCurrency, formatEventWeekdayTime, formatEventDate } from '@/shared/format'
-import type { Order } from '@/shared/api'
+import { resolveAssetUrl, type Order } from '@/shared/api'
 import styles from './OrderSummary.module.css'
 
 interface OrderSummaryProps {
@@ -53,7 +53,7 @@ export function OrderSummary({ order, pendingProtection, protectionUnitPrice }: 
         <Card variant="outlined" padding="sm" className={styles.eventCard}>
           {order.event.imageUrl && (
             <img
-              src={order.event.imageUrl}
+              src={resolveAssetUrl(order.event.imageUrl)}
               alt=""
               className={styles.thumb}
               loading="lazy"

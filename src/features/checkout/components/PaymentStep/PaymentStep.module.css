@@ -40,8 +40,7 @@
 }
 
 .methodIcon {
-  font-size: var(--vp-font-size-title-sm);
-  line-height: 1;
+  color: var(--vp-color-primary);
 }
 
 .pair {

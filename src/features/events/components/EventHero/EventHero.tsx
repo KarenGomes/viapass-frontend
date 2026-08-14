@@ -1,6 +1,6 @@
 import { Badge, Heading, Icon, Skeleton, Text } from '@ds'
 import { formatEventDate, formatEventWeekdayTime, maxInstallments } from '@/shared/format'
-import type { EventDetail } from '@/shared/api'
+import { resolveAssetUrl, type EventDetail } from '@/shared/api'
 import styles from './EventHero.module.css'
 
 interface EventHeroProps {
@@ -30,7 +30,7 @@ export function EventHero({ event, isPartial, onShare, shareFeedback }: EventHer
       {event.imageUrl && (
         <div
           className={styles.backdrop}
-          style={{ backgroundImage: `url(${event.imageUrl})` }}
+          style={{ backgroundImage: `url(${resolveAssetUrl(event.imageUrl)})` }}
           aria-hidden="true"
         />
       )}
